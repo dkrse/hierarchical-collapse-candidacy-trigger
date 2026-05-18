@@ -1,0 +1,1624 @@
+Using interpreter: /home/krse/notebooks/p02/.venv/bin/python
+=== START run_augment_drive_vdem.py 09:44:14 ===
+QoG rows: 15564; vdem_corr coverage: 10696
+warning_signals rows: 163, drive non-null: 70
+gamma non-null: 85, kappa non-null: 147
+
+post-merge vdem_corr coverage: 148/163
+
+VDEM corr coverage per case:
+case
+CONTROL                 95/95
+Czechoslovakia_split      8/8
+Egypt_2011                5/5
+Iraq_2003                 5/5
+Libya_2011                5/5
+Syria_2011                5/5
+USSR_collapse             4/5
+Yemen_2014                5/5
+Yugoslavia_breakup      16/30
+
+gamma filled with vdem_corr: 63 rows
+gamma_filled coverage: 148/163
+drive recomputed: 128/163 rows
+  was: 70/163
+
+drive_filled coverage per case:
+case
+CONTROL                 95/95
+Czechoslovakia_split      8/8
+Egypt_2011                5/5
+Iraq_2003                 5/5
+Libya_2011                0/5
+Syria_2011                0/5
+USSR_collapse             4/5
+Yemen_2014                0/5
+Yugoslavia_breakup      11/30
+
+saved -> collapse_warning_signals_extended.csv
+
+Extended struct coverage on collapse cases:
+  drive_orig_mean           2/12
+  drive_filled_mean         2/12
+  vdem_corr_mean            5/12
+  vdem_libdem_mean          5/12
+  polity_mean               5/12
+
+=== LOCO ablation ===
+                                model  features      AUC    CI_lo    CI_hi  perm_p
+                          market-only        25 0.815278 0.569176 0.998729  0.0005
+              market+structural(orig)        28 0.923611 0.740650 1.000000  0.0000
+market+structural(vdem-filled+regime)        32 0.929167 0.765275 1.000000  0.0000
+
+=== COLLAPSE CASES ===
+   label  is_collapse   oof_market  oof_market_struct_orig  oof_market_struct_filled  drive_orig  drive_filled  vdem_corr
+LBN_2019            1 1.106288e-11                1.000000                  1.000000         NaN           NaN        NaN
+IRQ_2003            1 7.760132e-02                0.998777                  0.999271    0.142915      0.167253     0.8750
+SYR_2011            1 7.863416e-01                0.980086                  0.995993         NaN           NaN     0.9055
+EGY_2011            1 9.901337e-01                0.980223                  0.994770    0.050301      0.050301     0.8290
+LBY_2011            1 9.454475e-01                0.921218                  0.992419         NaN           NaN     0.8650
+RUS_2014            1 9.960290e-01                0.990390                  0.991780         NaN           NaN        NaN
+VEN_2014            1 9.942759e-01                0.990242                  0.990909         NaN           NaN        NaN
+UKR_2014            1 9.933560e-01                0.987185                  0.988897         NaN           NaN        NaN
+YEM_2014            1 2.705616e-03                0.961205                  0.966379         NaN           NaN     0.8700
+THA_2014            1 9.791204e-01                0.877283                  0.834112         NaN           NaN        NaN
+TUN_2011            1 9.999973e-01                0.985472                  0.109063         NaN           NaN        NaN
+TUR_2016            1 2.435911e-01                0.008332                  0.011226         NaN           NaN        NaN
+=== END run_augment_drive_vdem.py rc=0 elapsed=12s ===
+=== START run_drive_correlation.py 09:44:26 ===
+market features: (72, 40)
+drive coverage: 10/72 rows
+  on collapses: 2/12
+  on controls : 8/60
+
+=== Pearson r (market signal vs structural) ===
+
+Top 15 |Pearson r| pairs:
+   structural           market  pearson_r  spearman_r  n
+     eps_mean    emb_ret_total   0.987436    0.707107  5
+     eps_mean  emb_trend_slope   0.987436    0.707107  5
+     eps_mean    emb_vol_ratio  -0.987436   -0.707107  5
+     eps_mean emb_max_drawdown   0.987436    0.707107  5
+     eps_mean emb_vol_realized   0.987436    0.707107  5
+H_margin_mean  emb_trend_slope   0.965069    0.707107  5
+H_margin_mean    emb_ret_total   0.965069    0.707107  5
+H_margin_mean emb_max_drawdown   0.965069    0.707107  5
+H_margin_mean    emb_vol_ratio  -0.965069   -0.707107  5
+H_margin_mean emb_vol_realized   0.965069    0.707107  5
+       H_mean    emb_vol_ratio   0.940481    0.913223  8
+   drive_mean    emb_vol_ratio  -0.762034   -0.707107  5
+   drive_mean    emb_ret_total   0.762034    0.707107  5
+   drive_mean  emb_trend_slope   0.762034    0.707107  5
+   drive_mean emb_max_drawdown   0.762034    0.707107  5
+
+Median |r| by structural variable:
+structural
+eps_mean         0.384010
+drive_mean       0.380227
+H_margin_mean    0.330980
+kappa_mean       0.267076
+gamma_mean       0.264063
+H_mean           0.215198
+A_mean           0.160301
+Name: abs_r, dtype: float64
+
+=== LOCO-CV ablation ===
+            model  features      AUC    CI_lo    CI_hi  perm_p
+  structural-only         4 0.494444 0.235150 0.758731  0.5270
+      market-only        25 0.815278 0.569176 0.998729  0.0005
+market+structural        29 0.926389 0.753136 1.000000  0.0000
+
+=== COLLAPSE CASES ===
+   label  is_collapse  oof_struct   oof_market  oof_combined  drive_mean  drive_n
+LBN_2019            1    0.376447 1.106288e-11      1.000000         NaN        0
+IRQ_2003            1    0.999973 7.760132e-02      0.998910    0.142915        1
+RUS_2014            1    0.376447 9.960290e-01      0.991185         NaN        0
+VEN_2014            1    0.376447 9.942759e-01      0.990674         NaN        0
+UKR_2014            1    0.376447 9.933560e-01      0.988157         NaN        0
+SYR_2011            1    0.992907 7.863416e-01      0.987419         NaN        0
+EGY_2011            1    0.954908 9.901337e-01      0.984392    0.050301        2
+YEM_2014            1    0.999838 2.705616e-03      0.975988         NaN        0
+LBY_2011            1    0.995359 9.454475e-01      0.970322         NaN        0
+TUN_2011            1    0.376447 9.999973e-01      0.889383         NaN        0
+THA_2014            1    0.376447 9.791204e-01      0.854921         NaN        0
+TUR_2016            1    0.376447 2.435911e-01      0.009682         NaN        0
+=== END run_drive_correlation.py rc=0 elapsed=12s ===
+=== START run_full_composite_with_debt.py 09:44:38 ===
+market features: (72, 40)
+state_panel_debt: (16689, 15), cols: ['iso3', 'country', 'year', 'H', 'eps', 'A', 'kappa', 'gamma', 'gov_debt', 'ext_debt', 'debt_service', 'interest_revenue', 'curr_account', 'npl', 'priv_credit']
+
+=== Coverage (on 12 collapse cases) ===
+  drive_mean                     9/12
+  st_mean_A                      12/12
+  st_mean_H                      12/12
+  d_mean_gov_debt                5/12
+  d_mean_ext_debt                9/12
+  d_mean_interest_revenue        7/12
+  d_mean_priv_credit             11/12
+  d_mean_curr_account            11/12
+  d_mean_npl                     5/12
+
+feature counts: market=35, struct=6, debt=7, traj=18
+
+=== LOCO 4-way ablation ===
+                      model  features      AUC    CI_lo    CI_hi  perm_p
+                market-only        25 0.815278 0.569176 0.998729  0.0005
+          market+structural        31 0.900000 0.757778 1.000000  0.0000
+     market+structural+debt        38 0.891667 0.749634 1.000000  0.0000
+market+structural+debt+traj        56 0.944444 0.825394 1.000000  0.0000
+
+=== COLLAPSE CASES (sorted by full model) ===
+   label  is_collapse   oof_market   oof_ms  oof_msd  oof_msdt
+LBN_2019            1 1.106288e-11 0.414878 0.614931  1.000000
+TUN_2011            1 9.999973e-01 0.999958 0.999975  0.999997
+RUS_2014            1 9.960290e-01 0.991285 0.993683  0.991639
+UKR_2014            1 9.933560e-01 0.988430 0.975829  0.990382
+VEN_2014            1 9.942759e-01 0.996126 0.994560  0.956775
+EGY_2011            1 9.901337e-01 0.966499 0.964914  0.910164
+SYR_2011            1 7.863416e-01 0.841833 0.876982  0.827548
+LBY_2011            1 9.454475e-01 0.952152 0.831034  0.789332
+IRQ_2003            1 7.760132e-02 0.205703 0.131105  0.693496
+THA_2014            1 9.791204e-01 0.963763 0.939972  0.614814
+YEM_2014            1 2.705616e-03 0.008635 0.008938  0.161292
+TUR_2016            1 2.435911e-01 0.014721 0.016497  0.012617
+
+full model used 56 features after coverage filter
+first 30: ['fx_ret_total', 'fx_vol_realized', 'fx_max_drawdown', 'fx_trend_slope', 'fx_vol_ratio', 'oil_ret_total', 'oil_vol_realized', 'oil_max_drawdown', 'oil_trend_slope', 'oil_vol_ratio', 'gold_ret_total', 'gold_vol_realized', 'gold_max_drawdown', 'gold_trend_slope', 'gold_vol_ratio', 'emb_ret_total', 'emb_vol_realized', 'emb_max_drawdown', 'emb_trend_slope', 'emb_vol_ratio', 'vix_ret_total', 'vix_vol_realized', 'vix_max_drawdown', 'vix_trend_slope', 'vix_vol_ratio', 'st_mean_A', 'st_mean_eps', 'st_mean_H', 'st_mean_kappa', 'st_mean_gamma']
+=== END run_full_composite_with_debt.py rc=0 elapsed=16s ===
+=== START run_pre_warning_trajectory.py 09:44:54 ===
+=== Mean trajectory: collapse vs control ===
+
+signal                -10     -9     -8     -7     -6     -5     -4     -3     -2     -1
+----------------------------------------------------------------------------------------
+drive                2.06   1.66   1.85   2.13   2.49   2.94   1.92   2.59   2.72   2.53
+A                    1.55   1.36   1.43   1.32   1.17   0.86   0.71   0.63   0.40   0.24
+H                   -2.66  -2.55  -2.42  -2.31  -2.45  -2.52  -2.44  -2.44  -2.35  -2.56
+eps                  1.36   1.44   1.37   1.32   1.47   1.27   1.69   1.60   1.40   1.25
+kappa               -0.17   0.17   0.35   0.26   1.22   0.88   1.30   1.37   1.10   0.79
+gamma                9.93   8.98   8.01   9.53   8.10   8.51   8.35   9.25   9.67   6.63
+gov_debt             nan   -0.81  -1.24  -2.79  -3.69  -4.06  -2.82  -5.12  -5.61  -3.78
+ext_debt             3.35   3.13   3.32   3.40   2.83   2.70   2.42   1.93   2.00   1.85
+priv_credit         -6.00  -5.79  -5.49  -5.40  -4.92  -4.78  -5.19  -5.27  -5.30  -6.77
+curr_account         0.74   0.39   0.26  -0.95  -0.40  -0.38   0.04  -0.15  -1.69  -1.46
+interest_revenue     1.00   1.04   0.93   0.90   0.91   0.86   0.82   0.46   0.21   0.47
+
+=== Earliest year (lag) with |z_separation| > 1.0 ===
+  drive                 first |z|>1 at lag -10y  (z=+2.06)
+  A                     first |z|>1 at lag -10y  (z=+1.55)
+  H                     first |z|>1 at lag -10y  (z=-2.66)
+  eps                   first |z|>1 at lag -10y  (z=+1.36)
+  kappa                 first |z|>1 at lag  -6y  (z=+1.22)
+  gamma                 first |z|>1 at lag -10y  (z=+9.93)
+  gov_debt              first |z|>1 at lag  -8y  (z=-1.24)
+  ext_debt              first |z|>1 at lag -10y  (z=+3.35)
+  priv_credit           first |z|>1 at lag -10y  (z=-6.00)
+  curr_account          first |z|>1 at lag  -2y  (z=-1.69)
+  interest_revenue      first |z|>1 at lag  -9y  (z=+1.04)
+
+Saved figure: /home/krse/notebooks/p02/output/figures/pre_warning_trajectory.png
+
+=== Biggest jump in z_separation (inflection candidate) ===
+  drive                 biggest jump: lag -5 -> -4  Δz = -1.02
+  A                     biggest jump: lag -6 -> -5  Δz = -0.31
+  H                     biggest jump: lag -2 -> -1  Δz = -0.21
+  eps                   biggest jump: lag -5 -> -4  Δz = +0.42
+  kappa                 biggest jump: lag -7 -> -6  Δz = +0.97
+  gamma                 biggest jump: lag -2 -> -1  Δz = -3.04
+  gov_debt              biggest jump: lag -4 -> -3  Δz = -2.31
+  ext_debt              biggest jump: lag -7 -> -6  Δz = -0.57
+  priv_credit           biggest jump: lag -2 -> -1  Δz = -1.47
+  curr_account          biggest jump: lag -3 -> -2  Δz = -1.55
+  interest_revenue      biggest jump: lag -4 -> -3  Δz = -0.36
+=== END run_pre_warning_trajectory.py rc=0 elapsed=7s ===
+=== START run_A1_cumulative_drive.py 09:45:01 ===
+windows: 77  (pos=17 neg=60)
+with >=3 drive obs: 70  (pos=10 neg=60)
+
+OLS dA ~ mean_D + A_start + is_collapse  (n=70, R²=0.319)
+===============================================================================
+                  coef    std err          z      P>|z|      [0.025      0.975]
+-------------------------------------------------------------------------------
+Intercept       0.1201      0.037      3.288      0.001       0.049       0.192
+mean_D          0.2608      0.082      3.165      0.002       0.099       0.422
+A_start        -0.1341      0.063     -2.139      0.032      -0.257      -0.011
+is_collapse    -0.0647      0.028     -2.299      0.021      -0.120      -0.010
+===============================================================================
+
+=== Test results ===
+            test      metric  n_pos  n_neg     stat      p  mean_pos  mean_neg
+             MWU       sum_D     10     60 350.0000 0.4061   -0.4071   -0.8073
+             MWU      mean_D     10     60 369.0000 0.2503   -0.0271   -0.0911
+             MWU          dA     10     60 145.0000 0.0095   -0.0341    0.0249
+             MWU     A_start     10     60 396.0000 0.1089    0.6149    0.5328
+             MWU       A_end     10     60 339.0000 0.5181    0.5807    0.5577
+             OLS   Intercept     10     60   0.1201 0.0010    0.0365    0.3189
+             OLS      mean_D     10     60   0.2608 0.0016    0.0824    0.3189
+             OLS     A_start     10     60  -0.1341 0.0324    0.0627    0.3189
+             OLS is_collapse     10     60  -0.0647 0.0215    0.0282    0.3189
+     Pearson_all    sum_D~dA     70      0   0.4248 0.0002       NaN       NaN
+Pearson_collapse    sum_D~dA     10      0   0.3060 0.3898       NaN       NaN
+ Pearson_control    sum_D~dA     60      0   0.5015 0.0000       NaN       NaN
+=== END run_A1_cumulative_drive.py rc=0 elapsed=1s ===
+=== START run_A1v2_critical_slowing_down.py 09:45:02 ===
+/home/krse/notebooks/p02/scripts/run_A1v2_critical_slowing_down.py:58: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  return float(skew(x)) if len(x) >= 3 else np.nan
+windows: 77 (pos=17 neg=60)
+
+=== OLS std_A ~ is_collapse + A_start  (n=77, R²=0.068) ===
+===============================================================================
+                  coef    std err          z      P>|z|      [0.025      0.975]
+-------------------------------------------------------------------------------
+Intercept       0.0373      0.010      3.746      0.000       0.018       0.057
+is_collapse    -0.0051      0.006     -0.814      0.416      -0.017       0.007
+A_start        -0.0237      0.020     -1.178      0.239      -0.063       0.016
+===============================================================================
+
+=== OLS ar1_A ~ is_collapse + A_start  (n=77, R²=0.101) ===
+===============================================================================
+                  coef    std err          z      P>|z|      [0.025      0.975]
+-------------------------------------------------------------------------------
+Intercept       0.1514      0.069      2.196      0.028       0.016       0.287
+is_collapse    -0.0922      0.050     -1.836      0.066      -0.191       0.006
+A_start        -0.2124      0.126     -1.684      0.092      -0.460       0.035
+===============================================================================
+
+=== OLS std_D ~ is_collapse + A_start  (n=70, R²=0.021) ===
+===============================================================================
+                  coef    std err          z      P>|z|      [0.025      0.975]
+-------------------------------------------------------------------------------
+Intercept       0.0130      0.007      1.906      0.057      -0.000       0.026
+is_collapse     0.0017      0.006      0.300      0.764      -0.009       0.013
+A_start         0.0099      0.013      0.784      0.433      -0.015       0.034
+===============================================================================
+
+=== MWU summary (collapse vs control) ===
+         test metric  n_pos  n_neg     stat      p  mean_pos  mean_neg
+MWU_two-sided  std_A     17     60 372.0000 0.0912    0.0180    0.0247
+MWU_two-sided  ar1_A     17     60 309.5000 0.0140   -0.0682    0.0382
+MWU_two-sided skew_A     14     55 314.0000 0.2928   -0.3995   -0.0716
+MWU_two-sided  std_D     10     60 295.0000 0.9398    0.0207    0.0182
+MWU_two-sided  ar1_D      9     60 356.0000 0.1277    0.2985    0.1155
+=== END run_A1v2_critical_slowing_down.py rc=0 elapsed=1s ===
+=== START run_A2_tech_evolution_gap.py 09:45:03 ===
+patents_res: 4276 rows
+sec_enrol: 8199 rows
+pop: 16930 rows
+
+panel rows: 2611  (5y=1513, 10y=1098)
+
+=== Δ5y OLS dA ~ gap + A_start  (n=1513, R²=0.046) ===
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+Intercept      0.0360      0.007      4.808      0.000       0.021       0.051
+gap            0.0006      0.001      0.537      0.591      -0.002       0.003
+A_start       -0.0664      0.014     -4.765      0.000      -0.094      -0.039
+==============================================================================
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+Intercept      0.0360      0.008      4.783      0.000       0.021       0.051
+v_T            0.0010      0.006      0.158      0.874      -0.011       0.013
+v_E           -0.0121      0.023     -0.525      0.599      -0.057       0.033
+A_start       -0.0656      0.014     -4.649      0.000      -0.093      -0.038
+==============================================================================
+
+=== Δ10y OLS dA ~ gap + A_start  (n=1098, R²=0.071) ===
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+Intercept      0.0580      0.015      3.876      0.000       0.029       0.087
+gap           -0.0003      0.003     -0.126      0.900      -0.006       0.005
+A_start       -0.1112      0.027     -4.126      0.000      -0.164      -0.058
+==============================================================================
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+Intercept      0.0583      0.015      3.856      0.000       0.029       0.088
+v_T            0.0080      0.011      0.736      0.462      -0.013       0.029
+v_E            0.0351      0.038      0.920      0.358      -0.040       0.110
+A_start       -0.1193      0.029     -4.136      0.000      -0.176      -0.063
+==============================================================================
+
+saved → output/A2_tech_evol_panel.csv, A2_tech_evol_tests.csv
+=== END run_A2_tech_evolution_gap.py rc=0 elapsed=4s ===
+=== START run_wave1_historical_cases.py 09:45:07 ===
+Fetching new tickers...
+
+total cached tickers: 55
+  ✓ ^MERV: 1996-10-08 - 2024-12-30
+  ✓ ARSUSD=X: 2001-07-13 - 2024-12-30
+  ✓ ^KS11: 1996-12-11 - 2024-12-30
+  ✓ KRWUSD=X: 2003-12-01 - 2024-12-30
+
+market features: (77, 40), n_pos=17, n_neg=60
+
+=== Coverage on Wave-1 new cases ===
+  MEX_1994: eq=N fx=N drive=N A=Y
+  THA_1997: eq=Y fx=N drive=Y A=Y
+  IDN_1998: eq=Y fx=N drive=Y A=Y
+  KOR_1997: eq=Y fx=N drive=Y A=Y
+  ARG_2001: eq=Y fx=N drive=Y A=Y
+
+features: market=35 struct=6 debt=7 traj=18
+
+=== LOCO 4-way ablation (n_pos=17) ===
+                      model  features      AUC    CI_lo    CI_hi  perm_p
+                market-only        25 0.819608 0.615385 0.992988     0.0
+          market+structural        31 0.892157 0.762271 1.000000     0.0
+     market+structural+debt        37 0.896078 0.776076 0.992469     0.0
+market+structural+debt+traj        54 0.928431 0.810411 1.000000     0.0
+
+=== COLLAPSE CASES (sorted by full model) ===
+   label  is_collapse  oof_market   oof_ms  oof_msd  oof_msdt
+TUN_2011            1    0.999277 0.994273 0.999843  0.999999
+THA_1997            1    0.999883 0.999825 0.999983  0.999985
+ARG_2001            1    0.999997 0.999993 0.999977  0.999939
+UKR_2014            1    0.992553 0.984529 0.997869  0.999830
+RUS_2014            1    0.996849 0.994519 0.994161  0.973465
+VEN_2014            1    0.993034 0.995961 0.983368  0.962600
+THA_2014            1    0.985214 0.929871 0.927148  0.912238
+IRQ_2003            1    0.178164 0.412187 0.227461  0.901198
+LBY_2011            1    0.897996 0.852396 0.431587  0.892624
+EGY_2011            1    0.942911 0.960732 0.984045  0.862153
+SYR_2011            1    0.922833 0.961987 0.962499  0.693865
+KOR_1997            1    0.997452 0.805635 0.968734  0.642477
+YEM_2014            1    0.001450 0.015653 0.011283  0.411382
+TUR_2016            1    0.943577 0.787704 0.269785  0.343842
+IDN_1998            1    0.986487 0.999167 0.999140  0.309542
+MEX_1994            1    0.045717 0.034215 0.049522  0.065861
+LBN_2019            1    0.012681 0.039197 0.038250  0.002656
+=== END run_wave1_historical_cases.py rc=0 elapsed=16s ===
+=== START run_wave3_historical_cases.py 09:45:23 ===
+cached tickers: 55
+γ filled via V-Dem: 5378 rows; final coverage 10372/16689
+/home/krse/notebooks/p02/.venv/lib/python3.13/site-packages/pandas/core/arraylike.py:402: RuntimeWarning: invalid value encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+/home/krse/notebooks/p02/.venv/lib/python3.13/site-packages/pandas/core/arraylike.py:402: RuntimeWarning: invalid value encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+cases: 29 pos + 60 neg = 89
+features saved: (89, 72)
+
+=== POKRYTIE — Wave 3 nové cases ===
+       label iso3  ref_year        collapse_type  is_collapse  market_eq  market_fx  structural  debt  drive
+    EGY_2013  EGY      2013                 coup            1          0          1           1     1      1
+    SDN_2019  SDN      2019           revolution            1          0          0           1     1      1
+    MMR_2021  MMR      2021                 coup            1          0          0           1     1      0
+    ZWE_2008  ZWE      2008       hyperinflation            1          0          0           1     1      1
+    AFG_2021  AFG      2021 foreign_intervention            1          0          0           1     1      0
+   USSR_1991  RUS      1991       regime_failure            1          0          0           1     0      0
+YUG_1991_HRV  HRV      1991           separation            1          0          0           1     0      0
+YUG_1991_SVN  SVN      1991           separation            1          0          0           1     0      0
+CSK_1993_CZE  CZE      1993           separation            1          0          0           1     0      0
+CSK_1993_SVK  SVK      1993           separation            1          0          0           1     0      0
+    IRN_1979  IRN      1979           revolution            1          0          0           1     1      1
+    SDN_1989  SDN      1989                 coup            1          0          0           1     1      1
+
+features: market=35 struct=6 debt=7 traj=18
+
+=== LOCO 4-way ablation (n_pos=29) ===
+                        model  features      AUC    CI_lo    CI_hi  perm_p
+                  market-only        20 0.921264 0.813807 1.000000     0.0
+            market+structural        26 0.982184 0.958119 0.996706     0.0
+       market+structural+debt        32 0.944828 0.865934 0.992674     0.0
+  market+structural+debt+traj        49 0.875862 0.774343 0.961950     0.0
+structural+debt+traj (no mkt)        29 0.843103 0.732365 0.936149     0.0
+
+=== COLLAPSE CASES (sorted by full model, primary = oof_msdt) ===
+       label        collapse_type  oof_market  oof_msdt  oof_struct_only
+    ZWE_2008       hyperinflation    0.999987  0.999999         0.999906
+    UKR_2014        regime_change    0.983276  0.999975         0.999834
+    TUN_2011          arab_spring    0.992546  0.999821         0.999823
+    RUS_2014  authoritarian_drift    0.991091  0.997184         0.975703
+    MMR_2021                 coup    0.990308  0.997120         0.891958
+CSK_1993_SVK           separation    0.604652  0.995730         0.999893
+    SDN_1989                 coup    0.604652  0.989041         0.986679
+    SDN_2019           revolution    0.590902  0.966045         0.994571
+    ARG_2001          debt_crisis    0.999855  0.960268         0.128369
+    KOR_1997      currency_crisis    0.993742  0.939134         0.908460
+    VEN_2014  authoritarian_drift    0.983957  0.937548         0.449906
+    LBY_2011          arab_spring    0.910323  0.927955         0.969301
+YUG_1991_SVN           separation    0.604652  0.921908         0.963594
+   USSR_1991       regime_failure    0.604652  0.886520         0.885686
+    EGY_2011          arab_spring    0.926830  0.857286         0.960680
+    YEM_2014            civil_war    0.060672  0.794954         0.950711
+CSK_1993_CZE           separation    0.604652  0.769766         0.606358
+    TUR_2016                 coup    0.683154  0.750904         0.317841
+    AFG_2021 foreign_intervention    0.002317  0.648066         0.988320
+YUG_1991_HRV           separation    0.604652  0.629478         0.774300
+    SYR_2011          arab_spring    0.898371  0.567932         0.574573
+    THA_2014                 coup    0.937892  0.451645         0.028838
+    IRN_1979           revolution    0.604652  0.436650         0.056452
+    IRQ_2003 foreign_intervention    0.579516  0.420536         0.894495
+    MEX_1994      currency_crisis    0.604652  0.054992         0.129424
+    THA_1997      currency_crisis    0.985202  0.027903         0.005442
+    IDN_1998      currency_crisis    0.855634  0.023975         0.956032
+    LBN_2019          debt_crisis    0.934942  0.004164         0.962628
+    EGY_2013                 coup    0.202843  0.001573         0.000105
+
+=== Per-collapse-type AUC (full model, struct-only fallback) ===
+       collapse_type  n_pos      AUC
+ authoritarian_drift      2 1.000000
+      hyperinflation      1 1.000000
+       regime_change      1 1.000000
+          separation      4 0.987500
+           civil_war      1 0.983333
+      regime_failure      1 0.983333
+         arab_spring      4 0.979167
+          revolution      2 0.966667
+foreign_intervention      2 0.950000
+                coup      5 0.793333
+     currency_crisis      4 0.629167
+         debt_crisis      2 0.625000
+
+[done]
+=== END run_wave3_historical_cases.py rc=0 elapsed=20s ===
+=== START run_contagion_event_study.py 09:45:43 ===
+region coverage: 193 iso3 mapped
+/home/krse/notebooks/p02/scripts/run_contagion_event_study.py:161: RuntimeWarning: Mean of empty slice
+  null_mean = {c: np.nanmean([d[c] for d in null_deltas]) for c in INDS}
+
+peer-response rows: 570
+cases covered: 29/29
+
+=== PER CASE: mean peer Δ vs null (paired t over peers) ===
+        case        collapse_type  n_peers  d_drive_filled_mean  null_drive_filled_mean  p_drive_filled  d_gamma_filled_mean  p_gamma_filled  d_A_mean     p_A
+    IRN_1979           revolution       19              -0.0294                 -0.0198          0.2570               0.0310          0.0806       NaN     NaN
+    SDN_1989                 coup       48               0.0079                 -0.0128          0.0220               0.0156          0.4614    0.0064  0.0084
+YUG_1991_SVN           separation       23              -0.0037                 -0.0243             NaN               0.1181          0.3669    0.0914  0.0000
+   USSR_1991       regime_failure       23              -0.0037                 -0.0219             NaN               0.1181          0.4508    0.0914  0.0000
+YUG_1991_HRV           separation       23              -0.0037                 -0.0256             NaN               0.1181          0.3686    0.0914  0.0000
+CSK_1993_CZE           separation       23               0.0276                 -0.0133          0.0823               0.0549          0.0064    0.1012  0.0000
+CSK_1993_SVK           separation       23               0.0276                 -0.0213          0.0583               0.0549          0.0005    0.1012  0.0000
+    MEX_1994      currency_crisis       19              -0.0240                 -0.0089          0.0921              -0.0206          0.0772    0.0000  0.3799
+    THA_1997      currency_crisis        9              -0.0191                 -0.0505          0.7831               0.0141          0.1885    0.0097  0.0132
+    KOR_1997      currency_crisis        4              -0.0325                 -0.0096          0.3055               0.0270          0.3322    0.0012  0.2938
+    IDN_1998      currency_crisis        9              -0.0284                 -0.0094          0.4892              -0.0013          0.4020    0.0057  0.1192
+    ARG_2001          debt_crisis       19              -0.0099                 -0.0135          0.6678               0.0058          0.4817    0.0095  0.1382
+    IRQ_2003 foreign_intervention       19              -0.0195                 -0.0038          0.3279              -0.0022          0.3297   -0.0011  0.7846
+    ZWE_2008       hyperinflation       48              -0.0191                 -0.0073          0.0675              -0.0103          0.0018   -0.0093  0.4025
+    TUN_2011          arab_spring       15              -0.0161                 -0.0120          0.6841              -0.0045          0.5008   -0.0034  0.9129
+    LBY_2011          arab_spring       14              -0.0243                 -0.0117          0.9970               0.0010          0.9165   -0.0009  0.9622
+    SYR_2011          arab_spring       14              -0.0243                 -0.0117          0.5093               0.0010          0.4719   -0.0009  0.9446
+    EGY_2011          arab_spring       14              -0.0243                 -0.0066          0.3195               0.0010          0.4481   -0.0009  0.8703
+    EGY_2013                 coup       14              -0.0004                 -0.0099          0.4900               0.0120          0.9834   -0.0067  0.8502
+    RUS_2014  authoritarian_drift       26              -0.0076                 -0.0159          0.4760              -0.0133          0.0241    0.0041  0.0502
+    VEN_2014  authoritarian_drift       19               0.0211                 -0.0150          0.0000               0.0252          0.0046   -0.0033  0.5902
+    YEM_2014            civil_war       13               0.0164                 -0.0194          0.0181               0.0113          0.2654   -0.0106  0.2754
+    THA_2014                 coup       10              -0.0078                 -0.0172          0.2975              -0.0171          0.0661   -0.0108  0.1258
+    UKR_2014        regime_change       26              -0.0076                 -0.0076          0.9331              -0.0133          0.1688    0.0041  0.0440
+    TUR_2016                 coup       14               0.0109                 -0.0258          0.0182               0.0021          0.7569   -0.0011  0.9153
+    SDN_2019           revolution       48              -0.0222                 -0.0076          0.0815              -0.0068          0.0039   -0.0151  0.1156
+    LBN_2019          debt_crisis       17              -0.0114                 -0.0292          0.1343               0.0060          0.7913    0.0001  0.9187
+    AFG_2021 foreign_intervention        7              -0.0415                 -0.0031          0.2468              -0.0003          0.1185    0.0003  0.4931
+    MMR_2021                 coup       10              -0.0428                 -0.0201          0.4801              -0.0029          0.8185    0.0071  0.4758
+
+=== PER COLLAPSE TYPE: pooled peer responses ===
+       collapse_type  n_cases  n_peer_obs  contagion_drive_filled  p_drive_filled  contagion_gamma_filled  p_gamma_filled  contagion_A     p_A
+          separation        4          92                  0.0499          0.0047                  0.0783          0.0001       0.0906  0.0000
+           civil_war        1          13                  0.0390          0.0181                  0.0138          0.2654      -0.0148  0.2754
+ authoritarian_drift        2          45                  0.0209          0.0073                 -0.0037          0.6777      -0.0127  0.0439
+                coup        5          96                  0.0187          0.0012                  0.0018          0.7640       0.0058  0.1832
+         debt_crisis        2          36                  0.0100          0.1485                  0.0051          0.4498       0.0040  0.4410
+       regime_change        1          26                 -0.0007          0.9331                 -0.0116          0.1688      -0.0191  0.0440
+      regime_failure        1          23                 -0.0069             NaN                  0.1023          0.4508       0.0852  0.0000
+         arab_spring        4          57                 -0.0069          0.3501                 -0.0063          0.2898      -0.0012  0.8423
+      hyperinflation        1          48                 -0.0127          0.0675                 -0.0214          0.0018      -0.0055  0.4025
+     currency_crisis        4          41                 -0.0131          0.0357                 -0.0102          0.2721       0.0070  0.0067
+          revolution        2          67                 -0.0167          0.0362                 -0.0051          0.5143      -0.0099  0.1156
+foreign_intervention        2          26                 -0.0206          0.1479                 -0.0167          0.1890      -0.0003  0.9499
+
+[done]
+=== END run_contagion_event_study.py rc=0 elapsed=8s ===
+=== START run_wave4_network_did.py 09:45:51 ===
+peer-match rows: 363, cases: 28/29
+mean match distance (z-units): 1.16
+
+=== PER CASE: DiD (peer_Δ - match_Δ) ===
+        case        collapse_type  n_peers  did_drive_filled_mean  did_drive_filled_se  p_drive_filled  did_gamma_filled_mean  p_gamma_filled  did_A_mean     p_A
+    SDN_1989                 coup       21                 0.0313               0.0085          0.0014                 0.0036          0.8670      0.0053  0.4709
+YUG_1991_SVN           separation        2                 0.0209               0.0196             NaN                 0.1863             NaN      0.1070     NaN
+YUG_1991_HRV           separation        2                 0.0209               0.0196             NaN                 0.1863             NaN      0.1070     NaN
+   USSR_1991       regime_failure        2                 0.0209               0.0196             NaN                 0.1863             NaN      0.1070     NaN
+CSK_1993_CZE           separation       10                 0.0188               0.0165          0.2848                 0.0669          0.0095      0.1209  0.0001
+CSK_1993_SVK           separation       10                 0.0188               0.0165          0.2848                 0.0669          0.0095      0.1209  0.0001
+    MEX_1994      currency_crisis       16                 0.0085               0.0061          0.1843                 0.0064          0.5293      0.0357  0.0687
+    KOR_1997      currency_crisis        3                -0.0363               0.0293          0.3406                 0.0355          0.1755     -0.0316  0.2687
+    THA_1997      currency_crisis        4                -0.0392               0.0259          0.2263                -0.0102          0.4350      0.0091  0.5276
+    IDN_1998      currency_crisis        4                -0.0423               0.0267          0.2110                -0.0063          0.6638     -0.0078  0.3857
+    ARG_2001          debt_crisis       17                 0.0141               0.0095          0.1566                 0.0281          0.0287      0.0059  0.3570
+    IRQ_2003 foreign_intervention       14                -0.0022               0.0141          0.8759                 0.0247          0.3226     -0.0174  0.2341
+    ZWE_2008       hyperinflation       33                -0.0006               0.0073          0.9346                -0.0097          0.0921     -0.0131  0.1007
+    TUN_2011          arab_spring       13                 0.0003               0.0129          0.9803                 0.0154          0.1974      0.0096  0.2432
+    EGY_2011          arab_spring       12                 0.0183               0.0223          0.4330                 0.0259          0.1282     -0.0204  0.1012
+    LBY_2011          arab_spring       12                 0.0183               0.0223          0.4330                 0.0259          0.1282     -0.0204  0.1012
+    SYR_2011          arab_spring       12                 0.0183               0.0223          0.4330                 0.0259          0.1282     -0.0204  0.1012
+    EGY_2013                 coup       13                 0.0354               0.0122          0.0132                 0.0462          0.0121     -0.0203  0.3202
+    UKR_2014        regime_change       24                -0.0196               0.0076          0.0174                -0.0142          0.0994     -0.0012  0.8874
+    THA_2014                 coup        7                -0.0113               0.0182          0.5570                 0.0028          0.8226      0.0015  0.9322
+    RUS_2014  authoritarian_drift       24                -0.0196               0.0076          0.0174                -0.0142          0.0994     -0.0012  0.8874
+    VEN_2014  authoritarian_drift       17                 0.0069               0.0060          0.2629                 0.0113          0.2875     -0.0060  0.5797
+    YEM_2014            civil_war       12                 0.0297               0.0115          0.0259                 0.0439          0.0370     -0.0210  0.1464
+    TUR_2016                 coup       13                -0.0071               0.0092          0.4540                 0.0054          0.5839      0.0082  0.5706
+    LBN_2019          debt_crisis       14                 0.0067               0.0141          0.6419                 0.0258          0.1094     -0.0059  0.5296
+    SDN_2019           revolution       39                 0.0303               0.0098          0.0041                 0.0084          0.1870     -0.0148  0.0156
+    MMR_2021                 coup        7                -0.0311               0.0286          0.3252                 0.0031          0.7547      0.0190  0.0918
+    AFG_2021 foreign_intervention        6                -0.0028               0.0187          0.8909                 0.0046          0.8213     -0.0067  0.5507
+
+=== PER TYPE: pooled DiD (cluster-robust SE on peer iso3) ===
+       collapse_type  n_cases  n_obs  did_drive_filled  se_drive_filled  p_drive_filled  did_gamma_filled  se_gamma_filled  p_gamma_filled   did_A    se_A     p_A
+          revolution        1     39            0.0303           0.0098          0.0020            0.0084           0.0063          0.1790 -0.0148  0.0058  0.0113
+           civil_war        1     12            0.0297           0.0115          0.0101            0.0439           0.0185          0.0177 -0.0210  0.0135  0.1181
+          separation        4     24            0.0192           0.0142          0.1787            0.0868           0.0273          0.0015  0.1186  0.0169  0.0000
+         arab_spring        4     49            0.0132           0.0187          0.4805            0.0231           0.0135          0.0864 -0.0125  0.0097  0.1984
+                coup        5     61            0.0126           0.0063          0.0466            0.0129           0.0085          0.1291  0.0016  0.0053  0.7637
+         debt_crisis        2     31            0.0109           0.0080          0.1732            0.0270           0.0092          0.0032  0.0006  0.0054  0.9098
+      hyperinflation        1     33           -0.0006           0.0073          0.9341           -0.0097           0.0056          0.0825 -0.0131  0.0078  0.0909
+foreign_intervention        2     20           -0.0024           0.0115          0.8367            0.0186           0.0176          0.2892 -0.0142  0.0102  0.1621
+ authoritarian_drift        2     41           -0.0086           0.0055          0.1158           -0.0036           0.0067          0.5868 -0.0032  0.0066  0.6254
+     currency_crisis        4     27           -0.0111           0.0100          0.2653            0.0053           0.0072          0.4602  0.0179  0.0121  0.1401
+       regime_change        1     24           -0.0196           0.0076          0.0104           -0.0142           0.0083          0.0860 -0.0012  0.0085  0.8862
+      regime_failure        1      2               NaN              NaN             NaN               NaN              NaN             NaN     NaN     NaN     NaN
+
+[done]
+=== END run_wave4_network_did.py rc=0 elapsed=9s ===
+=== START run_wave5b_global_contagion_robust.py 09:46:00 ===
+rows: 7316, cases: 29/29
+
+=== z_drive_filled distribution (robust) ===
+  n=2506  mean=0.107  median=0.084  std=1.917  q05=-3.22  q95=3.61
+  saturated at clip (|z|=5): 115 obs (4.6%)
+
+=== SAME-REGION vs NON-REGION (robust, Wilcoxon signed-rank vs 0) ===
+   indicator     group    n   median     mean  wilcoxon_p
+drive_filled      same  257   0.4009   0.3774      0.0016
+drive_filled nonregion 2244   0.0615   0.0774      0.0634
+gamma_filled      same  450   0.0240   0.0936      0.5647
+gamma_filled nonregion 3734   0.0000   0.1444      0.0426
+           A      same  490   0.1920   0.4728      0.0001
+           A nonregion 4210   0.0000  -0.2327      0.0000
+         eps      same  438   0.0000  -0.3572      0.0066
+         eps nonregion 3152   0.0000  -0.2160      0.0000
+           H      same  570  -0.4591  -0.3202      0.0000
+           H nonregion 4774  -0.2969  -0.1298      0.0000
+       kappa      same  359  -0.1059  -0.0903      0.1325
+       kappa nonregion 3024  -0.0918  -0.1397      0.0000
+
+=== SAME vs NON-REGION (Mann-Whitney U, per indicator) ===
+   indicator  n_same  n_non  median_same  median_non  mean_same  mean_non            U        p
+drive_filled     257   2244       0.4009      0.0615     0.3774    0.0774  318241.0000   0.0064
+gamma_filled     450   3734       0.0240      0.0000     0.0936    0.1444  837407.0000   0.9098
+           A     490   4210       0.1920      0.0000     0.4728   -0.2327 1197908.0000   0.0000
+
+=== TOP 5 +/- responders per case (robust z_drive, after clipping) ===
+
+  --- THA_1997 ---
+direction peer peer_region  same_region  z_drive    z_A  z_gamma
+      pos  BHR        MENA         0.00     5.00   0.56    -1.00
+      pos  BHS   Caribbean         0.00     5.00   1.23    -2.11
+      pos  CIV         SSA         0.00     5.00   0.70     5.00
+      pos  HKG           ?          NaN     4.65   1.06     4.46
+      pos  DOM       LatAm         0.00     4.64  -0.00     0.11
+      neg  CAN  WestEurNAm         0.00    -5.00   1.80    -0.18
+      neg  CHE  WestEurNAm         0.00    -4.87   5.00     0.08
+      neg  OMN        MENA         0.00    -4.50   0.00    -5.00
+      neg  FRA  WestEurNAm         0.00    -3.17   3.64     0.15
+      neg  ESP  WestEurNAm         0.00    -3.02  -1.79    -1.08
+
+  --- TUN_2011 ---
+direction peer peer_region  same_region  z_drive    z_A  z_gamma
+      pos  KWT        MENA         1.00     4.10  -3.32     1.12
+      pos  IDN      SEAsia         0.00     3.57  -2.20     0.65
+      pos  ESP  WestEurNAm         0.00     3.14    NaN     0.63
+      pos  SGP      SEAsia         0.00     2.88  -1.82     3.29
+      pos  AUS  WestEurNAm         0.00     2.45  -0.05    -1.50
+      neg  CAF         SSA         0.00    -5.00  -5.00    -5.00
+      neg  EST     EastEur         0.00    -5.00  -1.11     0.33
+      neg  TCD         SSA         0.00    -5.00   1.94    -3.63
+      neg  GAB         SSA         0.00    -4.33  -5.00    -5.00
+      neg  SLE         SSA         0.00    -3.74  -4.94    -1.41
+
+  --- EGY_2013 ---
+direction peer peer_region  same_region  z_drive    z_A  z_gamma
+      pos  NIC       LatAm         0.00     5.00  -0.58     0.29
+      pos  MAR        MENA         1.00     4.85   0.00    -0.19
+      pos  PRY       LatAm         0.00     4.62  -0.58     5.00
+      pos  GTM       LatAm         0.00     4.54  -0.54     1.66
+      pos  AUT  WestEurNAm         0.00     4.51  -3.54     1.46
+      neg  BEN         SSA         0.00    -3.18    NaN    -0.18
+      neg  JPN       EAsia         0.00    -3.09  -0.92    -0.92
+      neg  SLE         SSA         0.00    -2.43   5.00     0.40
+      neg  LUX  WestEurNAm         0.00    -2.33  -3.20    -0.94
+      neg  CYP        MENA         1.00    -2.16   5.00     5.00
+
+  --- USSR_1991 ---
+direction peer peer_region  same_region  z_drive    z_A  z_gamma
+      pos  CMR         SSA         0.00     5.00   0.10     5.00
+      pos  ROU     EastEur         1.00     5.00   0.39     5.00
+      pos  CPV         SSA         0.00     3.69   0.67    -1.24
+      pos  TCD         SSA         0.00     3.14   0.00     5.00
+      pos  PRT  WestEurNAm         0.00     2.89   1.05    -0.10
+      neg  CIV         SSA         0.00    -5.00   2.30    -2.60
+      neg  JOR        MENA         0.00    -5.00   2.50    -2.40
+      neg  NPL       SAsia         0.00    -3.68   5.00    -0.31
+      neg  BTN       SAsia         0.00    -3.68   0.00    -0.22
+      neg  MNG       EAsia         0.00    -3.38   0.00     5.00
+
+  --- SDN_2019 ---
+direction peer peer_region  same_region  z_drive    z_A  z_gamma
+      pos  IDN      SEAsia         0.00     5.00   3.02    -0.40
+      pos  ISL  WestEurNAm         0.00     5.00  -3.35     2.67
+      pos  TUN        MENA         0.00     4.22   0.00     0.20
+      pos  HUN     EastEur         0.00     4.16  -0.43     0.16
+      pos  ROU     EastEur         0.00     4.16   0.52    -2.21
+      neg  CAF         SSA         1.00    -5.00  -5.00     1.29
+      neg  CIV         SSA         1.00    -5.00  -5.00     0.96
+      neg  CMR         SSA         1.00    -5.00  -2.87    -0.15
+      neg  KAZ     EastEur         0.00    -5.00  -0.30    -2.43
+      neg  MUS         SSA         1.00    -4.01   0.76    -0.71
+
+  --- LBN_2019 ---
+direction peer peer_region  same_region  z_drive    z_A  z_gamma
+      pos  GBR  WestEurNAm         0.00     5.00   0.94     2.13
+      pos  ISL  WestEurNAm         0.00     4.68  -2.32     0.90
+      pos  CPV         SSA         0.00     4.03   0.00    -2.61
+      pos  USA  WestEurNAm         0.00     3.74  -1.45     2.92
+      pos  TGO         SSA         0.00     3.17  -5.00    -0.19
+      neg  CAF         SSA         0.00    -5.00  -5.00     0.19
+      neg  CIV         SSA         0.00    -4.80  -2.00     0.07
+      neg  GAB         SSA         0.00    -4.61   0.08     0.25
+      neg  DOM       LatAm         0.00    -4.49  -5.00    -5.00
+      neg  BFA         SSA         0.00    -4.47    NaN    -1.21
+
+  --- AFG_2021 ---
+direction peer peer_region  same_region  z_drive    z_A  z_gamma
+      pos  LUX  WestEurNAm         0.00     2.52  -1.84     5.00
+      pos  ZAF         SSA         0.00     2.50  -2.49     1.36
+      pos  AUS  WestEurNAm         0.00     1.90   0.81    -0.70
+      pos  GBR  WestEurNAm         0.00     1.27   0.37     5.00
+      pos  BGR     EastEur         0.00     1.08   1.52    -0.92
+      neg  CAF         SSA         0.00    -5.00  -1.02     0.93
+      neg  CIV         SSA         0.00    -5.00  -0.31    -2.75
+      neg  CMR         SSA         0.00    -5.00    NaN     0.60
+      neg  GAB         SSA         0.00    -5.00   0.00     1.55
+      neg  IND       SAsia         1.00    -5.00   0.60    -1.11
+
+  --- VEN_2014 ---
+direction peer peer_region  same_region  z_drive    z_A  z_gamma
+      pos  BRA       LatAm         1.00     5.00  -3.20     3.98
+      pos  DOM       LatAm         1.00     5.00   1.44     1.29
+      pos  GAB         SSA         0.00     5.00    NaN     0.72
+      pos  KOR       EAsia         0.00     5.00  -0.33     5.00
+      pos  GTM       LatAm         1.00     3.60  -1.44     1.64
+      neg  ZWE         SSA         0.00    -2.13   3.60    -0.96
+      neg  SLE         SSA         0.00    -1.34   5.00     0.00
+      neg  IRL  WestEurNAm         0.00    -1.16   5.00    -5.00
+      neg  BGR     EastEur         0.00    -1.10   0.45    -0.44
+      neg  SEN         SSA         0.00    -1.04   0.44    -5.00
+
+=== TOP 20 CRISIS-REZONANT (mean |z_drive|, n_cases ≥ 20) ===
+peer  n_cases  mean_abs_z  median_abs_z  mean_z  median_z
+ DOM       29       2.334         1.975   0.811     1.127
+ CAF       24       2.373         1.966  -1.505    -0.761
+ KOR       22       2.361         1.963   1.027     0.880
+ CIV       29       2.628         1.801  -0.766    -0.360
+ PRY       29       1.729         1.604  -0.187    -0.245
+ PHL       25       1.877         1.569  -0.056     0.317
+ NIC       26       1.963         1.503  -0.272    -0.093
+ PAN       29       1.771         1.491   0.397     0.075
+ OMN       27       1.777         1.408   0.389     0.507
+ GAB       29       1.843         1.406  -0.067     0.268
+ BRA       29       1.501         1.372   0.264     0.214
+ HND       27       1.356         1.327   0.451     0.890
+ BOL       27       1.465         1.289  -0.081    -0.268
+ FIN       29       1.293         1.284   0.040    -0.245
+ IND       29       1.621         1.248  -0.976    -0.537
+ MRT       25       1.441         1.230   0.433     0.591
+ MYS       29       1.591         1.162   0.255    -0.018
+ MLT       29       1.067         1.160   0.259     0.298
+ DEU       29       1.372         1.149   0.590     0.524
+ FRA       29       1.163         1.137   0.322     0.422
+
+[done]
+=== END run_wave5b_global_contagion_robust.py rc=0 elapsed=127s ===
+=== START run_wave6_robustness.py 09:48:07 ===
+loaded 7316 peer-event rows, 261 unique peers, 29 unique cases
+
+=== TOP 20 MOST ROBUST ON DRIVE (n_obs ≥ 25) ===
+ n_obs  med_abs_z  mean_abs_z  p75_abs_z  p95_abs_z  median_z  mean_z   iqr_z peer  rank_abs  rank_iqr  robustness_score
+    27      0.425       0.729      0.772      1.967     0.065  -0.194   0.811  NER     2.000     3.000             5.000
+    27      0.441       1.102      1.594      4.515    -0.225  -0.224   1.006  MNG     3.000     5.000             8.000
+    29      0.538       0.919      1.550      2.175    -0.070  -0.211   0.972  NLD     6.000     4.000            10.000
+    29      0.489       1.087      1.389      4.016     0.308   0.912   1.149  SGP     4.000    10.000            14.000
+    27      0.526       0.837      1.183      1.813     0.061  -0.016   1.290  JPN     5.000    16.000            21.000
+    28      0.611       1.074      1.382      3.640    -0.436  -0.609   1.229  MUS     9.000    14.000            23.000
+    29      0.707       0.839      1.028      2.347     0.280   0.284   1.036  LUX    17.000     6.000            23.000
+    29      0.641       0.940      1.103      2.576     0.339   0.335   1.302  PRT    11.000    17.000            28.000
+    29      0.705       1.061      1.432      2.553     0.350   0.102   1.192  CHN    16.000    13.000            29.000
+    29      0.674       1.035      1.278      2.920     0.063   0.229   1.313  MAR    12.000    19.000            31.000
+    29      0.782       1.096      1.620      2.186     0.515   0.338   1.158  ISR    25.000    11.000            36.000
+    29      0.828       1.082      1.239      3.591    -0.317  -0.123   1.175  RWA    27.000    12.000            39.000
+    29      0.409       1.161      1.866      3.479     0.181   0.486   1.646  ESP     1.000    39.000            40.000
+    29      0.768       1.074      1.191      2.714     0.622   0.345   1.357  GBR    24.000    22.000            46.000
+    29      0.889       0.983      1.231      2.773    -0.617  -0.398   1.126  NOR    39.000     9.000            48.000
+    27      0.727       1.242      1.234      3.901     0.610   0.866   1.453  KWT    19.000    29.000            48.000
+    28      0.875       1.330      1.613      5.000     0.096  -0.225   1.333  JOR    32.000    20.000            52.000
+    29      0.756       1.454      2.082      4.725    -0.124  -0.021   1.489  ISL    23.000    31.000            54.000
+    29      0.888       1.086      1.167      2.742     0.705   0.172   1.310  URY    37.000    18.000            55.000
+    29      0.630       0.921      1.367      2.353     0.091  -0.373   1.810  ITA    10.000    47.000            57.000
+
+=== TOP 20 MULTIVARIATE-ROBUST (min n_obs ≥ 20 across drive/A/γ/H) ===
+peer  min_n_obs  multi_rank_sum  med_abs_z_drive_filled  median_z_drive_filled  iqr_z_drive_filled  med_abs_z_A  median_z_A  med_abs_z_gamma_filled  median_z_gamma_filled  med_abs_z_H  median_z_H
+ MAR         24         264.500                   0.674                  0.063               1.313        0.000       0.000                   0.985                 -0.036        0.553      -0.003
+ JPN         27         279.000                   0.526                  0.061               1.290        0.805      -0.420                   0.973                  0.336        0.653      -0.653
+ CMR         22         331.000                   0.991                 -0.026               1.675        0.686       0.097                   0.985                  0.162        0.730       0.561
+ MUS         28         342.000                   0.611                 -0.436               1.229        0.674       0.472                   1.771                 -0.002        0.716      -0.547
+ SGP         29         391.000                   0.489                  0.308               1.149        0.721      -0.138                   0.549                  0.388        1.032      -0.938
+ BEL         25         395.000                   1.120                  0.244               2.250        0.484      -0.129                   1.022                 -0.420        0.732      -0.707
+ NLD         29         412.000                   0.538                 -0.070               0.972        0.893       0.213                   1.284                  0.858        0.742      -0.719
+ CHL         29         412.000                   0.737                  0.646               1.823        0.683      -0.543                   0.830                 -0.048        0.868      -0.676
+ KWT         25         428.000                   0.727                  0.610               1.453        0.674       0.000                   0.855                  0.545        0.877      -0.771
+ DNK         29         433.000                   0.972                  0.042               1.487        0.959       0.841                   1.026                  0.518        0.340      -0.270
+ URY         26         449.000                   0.888                  0.705               1.310        1.230       0.000                   0.635                 -0.075        0.718      -0.632
+ AUS         29         453.000                   0.940                  0.429               1.506        0.810       0.040                   0.854                  0.604        0.792      -0.549
+ ESP         27         455.000                   0.409                  0.181               1.646        1.319       0.027                   1.023                  0.296        0.662      -0.514
+ PRT         29         458.000                   0.641                  0.339               1.302        1.048      -0.008                   0.789                  0.428        1.035      -0.750
+ MRT         25         485.000                   1.230                  0.591               2.322        1.013       0.025                   0.560                 -0.276        0.745      -0.302
+ SWE         29         489.000                   1.109                  0.766               2.190        1.069      -0.343                   0.873                  0.017        0.692      -0.450
+ USA         29         506.000                   0.857                  0.452               1.880        0.450       0.123                   0.725                  0.011        1.241      -1.128
+ FIN         29         511.000                   1.284                 -0.245               2.101        1.081       0.134                   0.600                  0.000        0.697      -0.567
+ NOR         29         518.000                   0.889                 -0.617               1.126        1.737       0.184                   0.923                  0.000        0.644      -0.305
+ DEU         29         531.000                   1.149                  0.524               2.339        0.917       0.515                   1.020                  0.000        0.601      -0.463
+
+=== DETAIL PROFILE for top-8 robust peers ===
+
+  --- MAR ---
+    drive_filled    n=29  median z=+0.063  med|z|=0.674  max|z|=4.85  on EGY_2013
+    A               n=24  median z=+0.000  med|z|=0.000  max|z|=0.00  on EGY_2011
+    gamma_filled    n=29  median z=-0.036  med|z|=0.985  max|z|=5.00  on MEX_1994
+    H               n=29  median z=-0.003  med|z|=0.553  max|z|=3.93  on YUG_1991_SVN
+
+  --- JPN ---
+    drive_filled    n=27  median z=+0.061  med|z|=0.526  max|z|=3.09  on EGY_2013
+    A               n=29  median z=-0.420  med|z|=0.805  max|z|=5.00  on IRQ_2003
+    gamma_filled    n=29  median z=+0.336  med|z|=0.973  max|z|=5.00  on EGY_2011
+    H               n=29  median z=-0.653  med|z|=0.653  max|z|=2.26  on USSR_1991
+
+  --- CMR ---
+    drive_filled    n=29  median z=-0.026  med|z|=0.991  max|z|=5.00  on SDN_2019
+    A               n=22  median z=+0.097  med|z|=0.686  max|z|=4.75  on MMR_2021
+    gamma_filled    n=29  median z=+0.162  med|z|=0.985  max|z|=5.00  on IRQ_2003
+    H               n=29  median z=+0.561  med|z|=0.730  max|z|=5.00  on EGY_2011
+
+  --- MUS ---
+    drive_filled    n=28  median z=-0.436  med|z|=0.611  max|z|=4.03  on AFG_2021
+    A               n=29  median z=+0.472  med|z|=0.674  max|z|=5.00  on EGY_2011
+    gamma_filled    n=29  median z=-0.002  med|z|=1.771  max|z|=5.00  on YUG_1991_SVN
+    H               n=29  median z=-0.547  med|z|=0.716  max|z|=3.94  on IRN_1979
+
+  --- SGP ---
+    drive_filled    n=29  median z=+0.308  med|z|=0.489  max|z|=5.00  on IDN_1998
+    A               n=29  median z=-0.138  med|z|=0.721  max|z|=5.00  on THA_1997
+    gamma_filled    n=29  median z=+0.388  med|z|=0.549  max|z|=5.00  on IDN_1998
+    H               n=29  median z=-0.938  med|z|=1.032  max|z|=2.09  on MMR_2021
+
+  --- BEL ---
+    drive_filled    n=29  median z=+0.244  med|z|=1.120  max|z|=5.00  on IRQ_2003
+    A               n=25  median z=-0.129  med|z|=0.484  max|z|=5.00  on ZWE_2008
+    gamma_filled    n=29  median z=-0.420  med|z|=1.022  max|z|=5.00  on IRQ_2003
+    H               n=29  median z=-0.707  med|z|=0.732  max|z|=2.20  on SDN_2019
+
+  --- NLD ---
+    drive_filled    n=29  median z=-0.070  med|z|=0.538  max|z|=4.40  on SYR_2011
+    A               n=29  median z=+0.213  med|z|=0.893  max|z|=2.77  on VEN_2014
+    gamma_filled    n=29  median z=+0.858  med|z|=1.284  max|z|=4.89  on ARG_2001
+    H               n=29  median z=-0.719  med|z|=0.742  max|z|=2.31  on IDN_1998
+
+  --- CHL ---
+    drive_filled    n=29  median z=+0.646  med|z|=0.737  max|z|=5.00  on UKR_2014
+    A               n=29  median z=-0.543  med|z|=0.683  max|z|=4.51  on ARG_2001
+    gamma_filled    n=29  median z=-0.048  med|z|=0.830  max|z|=5.00  on UKR_2014
+    H               n=29  median z=-0.676  med|z|=0.868  max|z|=1.83  on AFG_2021
+
+=== SANITY: panel coverage of top-20 robust peers ===
+  null_scale_drive in top-20:  median=0.0192  p25=0.0120  p75=0.0283
+  null_scale_drive in rest:    median=0.0202  p25=0.0126  p75=0.0311
+  (similar → robustness is real; top-20 having much higher scale → denominator-driven artefact)
+
+=== TOP-20 ROBUST: regional distribution ===
+WestEurNAm    11
+SSA            3
+MENA           2
+LatAm          2
+EAsia          1
+SEAsia         1
+
+[done]
+=== END run_wave6_robustness.py rc=0 elapsed=2s ===
+=== START run_wave7_global_trend.py 09:48:09 ===
+population merged: (16930, 3)
+
+yearly: (64, 38); years 1960–2023
+  solid coverage years (γ_filled n≥40): 64 (1960–2023)
+
+=== TREND TESTS — global mean (1960–2023, solid coverage) ===
+   indicator     mk_z    mk_p  ols_slope_per_year   ols_p  first5_mean  last5_mean  total_change  pct_change
+           A   6.0312  0.0000              0.0028  0.0000       0.4298      0.5191        0.0892     20.7555
+         eps  -3.0417  0.0024             -0.0007  0.0001       0.4402      0.3514       -0.0889    -20.1876
+           H  11.4308  0.0000              0.0048  0.0000       0.5506      0.8276        0.2770     50.3144
+       kappa   9.8550  0.0000              0.0040  0.0000       0.1971      0.4181        0.2209    112.0835
+gamma_filled   7.5259  0.0000              0.0016  0.0000       0.4185      0.5023        0.0839     20.0421
+drive_filled -11.0600  0.0000             -0.0056  0.0000       0.1765     -0.2073       -0.3839   -217.4615
+
+=== DECADAL MEANS ===
+ decade  A_median  eps_median  H_median  kappa_median  gamma_filled_median  drive_filled_median
+   1960    0.3767      0.4450    0.5780        0.1674               0.4360               0.1951
+   1970    0.3207      0.4450    0.6446        0.2346               0.4640               0.0409
+   1980    0.5164      0.4485    0.7148        0.2568               0.4790              -0.0093
+   1990    0.5324      0.4440    0.7393        0.2822               0.5310              -0.0358
+   2000    0.5396      0.4417    0.8068        0.3523               0.5523              -0.0838
+   2010    0.5208      0.4285    0.8508        0.3677               0.5449              -0.1213
+   2020    0.5104      0.3225    0.8625        0.3605               0.5335              -0.1513
+
+=== TECHNOLOGY vs EVOLUTION GLOBAL ===
+  tech-evol series: (42, 17); patents available 42 years
+
+=== TECH-EVOL GAP vs ΔA / ΔH / Δdrive (Pearson + Spearman) ===
+  gap vs dA: n=41  pearson r=+0.001 p=0.997  spearman ρ=-0.113 p=0.482
+  gap vs dH: n=41  pearson r=+0.029 p=0.855  spearman ρ=-0.011 p=0.944
+  gap vs ddrive: n=41  pearson r=-0.086 p=0.591  spearman ρ=-0.226 p=0.156
+
+=== LEVEL CORRELATIONS (patents/M vs global A, etc.) ===
+  patents_per_million vs A_mean: n=42  pearson r=+0.343 p=2.60e-02  spearman ρ=+0.501 p=7.29e-04
+  patents_per_million vs H_mean: n=42  pearson r=+0.917 p=1.43e-17  spearman ρ=+0.975 p=8.10e-28
+  patents_per_million vs drive_filled_mean: n=42  pearson r=-0.897 p=9.44e-16  spearman ρ=-0.945 p=5.92e-21
+
+[done]
+=== END run_wave7_global_trend.py rc=0 elapsed=2s ===
+=== START run_wave7b_fertility_trend.py 09:48:11 ===
+TFR: 16928 rows (1960–2023)
+CBR: 16930 rows
+
+global yearly: (64, 20); TFR available 64 years
+
+=== GLOBAL TREND TESTS — fertility vs structure ===
+             series     mk_z     mk_p  ols_slope_per_year    ols_p   first5    last5  pct_change
+        tfr_popmean -11.3381   0.0000             -0.0504   0.0000   5.2842   2.4917    -52.8467
+        cbr_popmean -11.1991   0.0000             -0.2982   0.0000  36.2331  18.7675    -48.2034
+patents_per_million   8.1931   0.0000              5.2888   0.0000  88.5230 306.1346    245.8248
+             A_mean   6.0312   0.0000              0.0028   0.0000   0.4298   0.5191     20.7555
+             H_mean  11.4308   0.0000              0.0048   0.0000   0.5506   0.8276     50.3144
+  gamma_filled_mean   7.5259   0.0000              0.0016   0.0000   0.4185   0.5023     20.0421
+  drive_filled_mean -11.0600   0.0000             -0.0056   0.0000   0.1765  -0.2073   -217.4615
+
+=== DECADAL: fertility, structure, technology ===
+        tfr_popmean  cbr_popmean  patents_per_million  A_mean  H_mean  gamma_filled_mean  drive_filled_mean
+decade                                                                                                     
+1960         5.3043      36.0109                  NaN  0.4220  0.5615             0.4202             0.1554
+1970         4.6208      32.1328                  NaN  0.3521  0.6013             0.4507             0.0048
+1980         3.9644      29.9460             104.7193  0.4931  0.6510             0.4675            -0.0293
+1990         3.3100      26.2433             123.0247  0.5243  0.6741             0.5039            -0.0610
+2000         2.9674      23.0704             157.1622  0.5409  0.7450             0.5101            -0.1109
+2010         2.7633      21.2638             255.9304  0.5273  0.8070             0.5055            -0.1559
+2020         2.4651      18.5519             310.8163  0.5194  0.8280             0.5028            -0.2178
+
+=== TFR vs other global series (correlations) ===
+  TFR vs patents_per_million: n=42  pearson r=-0.806 p=1.18e-10  spearman ρ=-0.968 p=1.08e-25
+  TFR vs A_mean: n=64  pearson r=-0.741 p=2.55e-12  spearman ρ=-0.767 p=1.40e-13
+  TFR vs gamma_filled_mean: n=64  pearson r=-0.932 p=4.27e-29  spearman ρ=-0.825 p=5.26e-17
+  TFR vs drive_filled_mean: n=64  pearson r=+0.951 p=2.59e-33  spearman ρ=+0.987 p=3.19e-51
+
+=== FIRST-DIFFERENCE (annual changes, removes common trend) ===
+  dpat vs dTFR: n=41  pearson r=-0.245 p=0.122  spearman ρ=+0.199 p=0.212
+  dpat vs dA: n=41  pearson r=+0.005 p=0.977  spearman ρ=-0.184 p=0.250
+  dTFR vs dA: n=63  pearson r=+0.196 p=0.123  spearman ρ=+0.107 p=0.404
+  dTFR vs ddrive: n=63  pearson r=+0.034 p=0.789  spearman ρ=+0.049 p=0.702
+
+=== LAGGED: TFR at year t  vs  A at year t+lag ===
+  lag= 0y: pearson r=-0.741 p=2.55e-12 (n=64)
+  lag= 5y: pearson r=-0.822 p=1.43e-15 (n=59)
+  lag=10y: pearson r=-0.793 p=8.38e-13 (n=54)
+  lag=15y: pearson r=-0.626 p=1.52e-06 (n=49)
+  lag=20y: pearson r=-0.638 p=3.13e-06 (n=44)
+
+[done]
+=== END run_wave7b_fertility_trend.py rc=0 elapsed=2s ===
+=== START run_wave7c_demographic_drive.py 09:48:13 ===
+wrote /home/krse/notebooks/p02/output/wave7c_demographic_drive.csv  shape=(64, 6)
+
+=== DECADAL DEMOGRAPHIC DRIVE ===
+           tfr  H_demo  D_demo  D_filled       A
+decade                                          
+1960    5.3043  0.8841 -0.0674    0.1554  0.4220
+1970    4.6208  0.7701 -0.0494    0.0048  0.3521
+1980    3.9644  0.6607 -0.0155   -0.0293  0.4931
+1990    3.3100  0.5517  0.0299   -0.0610  0.5243
+2000    2.9674  0.4946  0.0284   -0.1109  0.5409
+2010    2.7633  0.4606  0.0257   -0.1559  0.5273
+2020    2.4651  0.4109 -0.0131   -0.2178  0.5194
+
+=== Pearson r: D_demo vs A_mean (level) ===
+  lag= 0y: r=+0.769  p=1.21e-13  n=64
+  lag= 5y: r=+0.821  p=1.73e-15  n=59
+  lag=10y: r=+0.773  p=7.70e-12  n=54
+  lag=15y: r=+0.541  p=6.09e-05  n=49
+
+[done]
+=== END run_wave7c_demographic_drive.py rc=0 elapsed=1s ===
+=== START run_wave7d_granger.py 09:48:14 ===
+Series available (n):
+  tfr_popmean: 64 years
+  H_demo: 64 years
+  drive_demo: 64 years
+  drive_filled_mean: 64 years
+  A_mean: 64 years
+  patents_per_million: 42 years
+
+=== STATIONARITY (ADF, p>0.05 = non-stationary, need differencing) ===
+  ADF tfr_popmean              stat=-3.695  p=0.0042  stationary
+  ADF H_demo                   stat=-3.695  p=0.0042  stationary
+  ADF drive_demo               stat=-1.201  p=0.6730  NON-STATIONARY
+  ADF A_mean                   stat=-1.193  p=0.6767  NON-STATIONARY
+  ADF patents_per_million      stat=+0.930  p=0.9935  NON-STATIONARY
+
+=== STATIONARITY of first differences ===
+  ADF d_tfr_popmean            stat=-7.496  p=0.0000  stationary
+  ADF d_H_demo                 stat=-7.496  p=0.0000  stationary
+  ADF d_drive_demo             stat=-7.574  p=0.0000  stationary
+  ADF d_A_mean                 stat=-2.075  p=0.2548  NON-STATIONARY
+  ADF d_patents_per_million    stat=-1.960  p=0.3043  NON-STATIONARY
+
+=== GRANGER F-TESTS (differenced series, H0: cause does NOT predict effect) ===
+       d_tfr -> d_A         best at lag 6: F=4.248  p=0.0019 **  n=63
+     d_Hdemo -> d_A         best at lag 6: F=4.248  p=0.0019 **  n=63
+     d_Ddemo -> d_A         best at lag 1: F=0.197  p=0.6585   n=63
+         d_A -> d_tfr       best at lag 1: F=5.653  p=0.0207 *  n=63
+         d_A -> d_Hdemo     best at lag 1: F=5.653  p=0.0207 *  n=63
+     d_lnpat -> d_tfr       best at lag 2: F=2.938  p=0.0665   n=41
+     d_lnpat -> d_A         best at lag 6: F=1.593  p=0.1964   n=41
+       d_tfr -> d_lnpat     best at lag 1: F=3.416  p=0.0726   n=41
+
+=== FULL GRANGER TABLE (by lag) ===
+
+  d_A -> d_Hdemo:
+    lag 1: F= 5.653  p=0.0207 *
+    lag 2: F= 0.016  p=0.9844 
+    lag 3: F= 0.742  p=0.5315 
+    lag 4: F= 0.297  p=0.8787 
+    lag 5: F= 0.698  p=0.6279 
+    lag 6: F= 0.899  p=0.5040 
+
+  d_A -> d_tfr:
+    lag 1: F= 5.653  p=0.0207 *
+    lag 2: F= 0.016  p=0.9844 
+    lag 3: F= 0.742  p=0.5315 
+    lag 4: F= 0.297  p=0.8787 
+    lag 5: F= 0.698  p=0.6279 
+    lag 6: F= 0.899  p=0.5040 
+
+  d_Ddemo -> d_A:
+    lag 1: F= 0.197  p=0.6585 
+    lag 2: F= 0.060  p=0.9421 
+    lag 3: F= 0.293  p=0.8299 
+    lag 4: F= 0.346  p=0.8455 
+    lag 5: F= 0.420  p=0.8324 
+    lag 6: F= 0.498  p=0.8064 
+
+  d_Hdemo -> d_A:
+    lag 1: F= 0.527  p=0.4707 
+    lag 2: F= 0.201  p=0.8183 
+    lag 3: F= 0.940  p=0.4279 
+    lag 4: F= 2.288  p=0.0728 
+    lag 5: F= 2.499  p=0.0436 *
+    lag 6: F= 4.248  p=0.0019 **
+
+  d_lnpat -> d_A:
+    lag 1: F= 0.234  p=0.6312 
+    lag 2: F= 0.114  p=0.8925 
+    lag 3: F= 0.582  p=0.6311 
+    lag 4: F= 1.199  p=0.3331 
+    lag 5: F= 1.139  p=0.3663 
+    lag 6: F= 1.593  p=0.1964 
+
+  d_lnpat -> d_tfr:
+    lag 1: F= 0.151  p=0.6998 
+    lag 2: F= 2.938  p=0.0665 
+    lag 3: F= 1.015  p=0.3995 
+    lag 4: F= 0.719  p=0.5859 
+    lag 5: F= 1.410  p=0.2548 
+    lag 6: F= 0.946  p=0.4828 
+
+  d_tfr -> d_A:
+    lag 1: F= 0.527  p=0.4707 
+    lag 2: F= 0.201  p=0.8183 
+    lag 3: F= 0.940  p=0.4279 
+    lag 4: F= 2.288  p=0.0728 
+    lag 5: F= 2.499  p=0.0436 *
+    lag 6: F= 4.248  p=0.0019 **
+
+  d_tfr -> d_lnpat:
+    lag 1: F= 3.416  p=0.0726 
+    lag 2: F= 2.463  p=0.1003 
+    lag 3: F= 1.254  p=0.3071 
+    lag 4: F= 0.518  p=0.7234 
+    lag 5: F= 0.588  p=0.7094 
+    lag 6: F= 0.571  p=0.7490 
+
+=== VAR(2) on (d_lnpat, d_tfr, d_A) — Granger from VAR ===
+  AIC-optimal lag: 0  BIC-optimal lag: 0
+  VAR(1): d_lnpat -> d_tfr  F=0.031  p=0.8613
+  VAR(1): d_lnpat -> d_A  F=0.787  p=0.3770
+  VAR(1): d_tfr -> d_A  F=2.255  p=0.1361
+  VAR(2): d_lnpat -> d_tfr  F=2.536  p=0.0845
+  VAR(2): d_lnpat -> d_A  F=0.563  p=0.5713
+  VAR(2): d_tfr -> d_A  F=3.300  p=0.0411
+  VAR(3): d_lnpat -> d_tfr  F=0.983  p=0.4050
+  VAR(3): d_lnpat -> d_A  F=0.618  p=0.6050
+  VAR(3): d_tfr -> d_A  F=2.246  p=0.0889
+
+[done]
+=== END run_wave7d_granger.py rc=0 elapsed=1s ===
+=== START run_wave8_per_country_granger.py 09:48:15 ===
+Panel: 16689 rows, A_combo non-null: 9819, TFR non-null: 16672
+
+Countries tested: 206
+
+=== FRACTION OF COUNTRIES WITH SIGNIFICANT GRANGER ===
+ lag  fwd p<.05  fwd p<.10  rev p<.05  rev p<.10
+   1      0.049      0.092      0.039      0.068
+   2      0.049      0.102      0.049      0.102
+   3      0.058      0.102      0.073      0.112
+   4      0.049      0.126      0.058      0.126
+   5      0.078      0.112      0.078      0.131
+   6      0.092      0.155      0.102      0.150
+
+=== BOOTSTRAP 95% CI ON FRACTION SIGNIFICANT ===
+  fwd lag 5, p<0.05: 95% CI [0.044, 0.117]
+  rev lag 5, p<0.05: 95% CI [0.044, 0.117]
+  fwd lag 6, p<0.05: 95% CI [0.053, 0.131]
+  rev lag 6, p<0.05: 95% CI [0.063, 0.146]
+
+=== BINOMIAL TEST: fraction sig > 0.05 expected by chance ===
+  fwd lag 4: 10/206 = 0.049  binomial p (vs 5% null) = 0.583
+  rev lag 4: 12/206 = 0.058  binomial p (vs 5% null) = 0.3357
+  fwd lag 5: 16/206 = 0.078  binomial p (vs 5% null) = 0.05517
+  rev lag 5: 16/206 = 0.078  binomial p (vs 5% null) = 0.05517
+  fwd lag 6: 19/206 = 0.092  binomial p (vs 5% null) = 0.007916
+  rev lag 6: 21/206 = 0.102  binomial p (vs 5% null) = 0.001677
+
+=== TOP 20 COUNTRIES BY STRENGTH OF TFR->A AT LAG 6 ===
+iso3  n_obs  fwd_p_lag5  fwd_p_lag6  rev_p_lag6
+ TTO     43    0.000684    0.000021    0.057557
+ COG     43    0.000103    0.000241    0.661139
+ TKM     43    0.000160    0.000450    0.169303
+ CAN     63    0.001527    0.001002    0.275416
+ PRK     43    0.006687    0.001114    0.113908
+ SXM     43    0.007576    0.003103    0.702126
+ BTN     43    0.005327    0.004176    0.322848
+ NGA     43    0.002305    0.007509    0.665952
+ SRB     43    0.732586    0.017140    0.663846
+ GNB     43    0.005855    0.018144    0.982498
+ DEU     45    0.098808    0.020209    0.719364
+ BOL     43    0.002617    0.025783    0.006063
+ KGZ     43    0.199622    0.026275    0.389155
+ TGO     43    0.026470    0.027409    0.658452
+ BWA     43    0.077514    0.028495    0.034541
+ MDG     43    0.015557    0.034628    0.226896
+ AFG     43    0.043143    0.035505    0.906988
+ TON     43    0.051597    0.043517    0.995027
+ SVN     43    0.017456    0.045713    0.982134
+ POL     48    0.132231    0.050751    0.041076
+
+[done]
+=== END run_wave8_per_country_granger.py rc=0 elapsed=3s ===
+=== START run_wave8b_h5_hdemo.py 09:48:18 ===
+
+=== H_medical (current §5.1)  n=1692  R^2=0.290 ===
+  Intercept  beta=+2.1180  se=0.8436  p=0.0121 *
+  kappa      beta=-0.1104  se=0.0311  p=0.0004 ***
+  eps        beta=+0.0733  se=0.0441  p=0.0966 .
+  H_var      beta=-0.1317  se=0.0516  p=0.0107 *
+  gamma      beta=+0.0791  se=0.0405  p=0.0507 .
+  year       beta=-0.0008  se=0.0004  p=0.0564 .
+
+=== H_demo (TFR/6, Wave 7c)  n=1692  R^2=0.310 ===
+  Intercept  beta=+2.5466  se=0.7177  p=0.0004 ***
+  kappa      beta=-0.1039  se=0.0318  p=0.0011 **
+  eps        beta=+0.0645  se=0.0423  p=0.1268 
+  H_var      beta=+0.1110  se=0.0313  p=0.0004 ***
+  gamma      beta=+0.0885  se=0.0328  p=0.0070 **
+  year       beta=-0.0011  se=0.0004  p=0.0018 **
+
+=== Same-sample comparison, n=1692 ===
+
+  H_medical: R^2=0.290
+    kappa      beta=-0.1104  se=0.0311  p=0.0004 ***
+    eps        beta=+0.0733  se=0.0441  p=0.0966 .
+    H_var      beta=-0.1317  se=0.0516  p=0.0107 *
+    gamma_use  beta=+0.0791  se=0.0405  p=0.0507 .
+
+  H_demo: R^2=0.310
+    kappa      beta=-0.1039  se=0.0318  p=0.0011 **
+    eps        beta=+0.0645  se=0.0423  p=0.1268 
+    H_var      beta=+0.1110  se=0.0313  p=0.0004 ***
+    gamma_use  beta=+0.0885  se=0.0328  p=0.0070 **
+
+[done]
+=== END run_wave8b_h5_hdemo.py rc=0 elapsed=1s ===
+=== START run_wave8c_nested_cv.py 09:48:19 ===
+/home/krse/notebooks/p02/scripts/run_wave8c_nested_cv.py:69: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(X_tr, axis=0)
+/home/krse/notebooks/p02/scripts/run_wave8c_nested_cv.py:69: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(X_tr, axis=0)
+/home/krse/notebooks/p02/scripts/run_wave8c_nested_cv.py:69: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(X_tr, axis=0)
+/home/krse/notebooks/p02/scripts/run_wave8c_nested_cv.py:69: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(X_tr, axis=0)
+/home/krse/notebooks/p02/scripts/run_wave8c_nested_cv.py:69: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(X_tr, axis=0)
+/home/krse/notebooks/p02/scripts/run_wave8c_nested_cv.py:69: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(X_tr, axis=0)
+/home/krse/notebooks/p02/scripts/run_wave8c_nested_cv.py:69: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(X_tr, axis=0)
+/home/krse/notebooks/p02/scripts/run_wave8c_nested_cv.py:69: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(X_tr, axis=0)
+Features: (89, 72)  positives: 29
+  market: 35 features
+  market+structural: 41 features
+  market+struct+debt: 48 features
+  full: 66 features
+
+=== NAIVE LOCO PER CONFIG (no nested selection) ===
+  market                 AUC = 0.8954
+  market+structural      AUC = 0.9414
+  market+struct+debt     AUC = 0.9471
+  full                   AUC = 0.9402
+
+=== NESTED LOCO (config selected per outer fold) ===
+
+  Nested LOCO AUC = 0.9080
+  Permutation null mean=0.500, p(>= obs) = 0.0000
+  Bootstrap 95% CI: [0.804, 0.989]
+
+=== INNER-FOLD CONFIG CHOICE FREQUENCY ===
+cfg
+market+struct+debt    19
+market+structural      9
+full                   1
+Name: count, dtype: int64
+
+[done]
+=== END run_wave8c_nested_cv.py rc=0 elapsed=8s ===
+=== START run_wave9_stratified_granger.py 09:48:27 ===
+=== STRATUM SIZES ===
+stratum
+COMPLETED           99
+ALWAYS-LOW          60
+LATE-TRANSITION     53
+EARLY-TRANSITION    46
+OTHER                2
+Name: count, dtype: int64
+
+  ALWAYS-LOW (n=60): AND, ARG, AUS, AUT, BEL, BGR, BIH, BLR, BMU, CAN, CEB, CHE, CHI, CYP, CZE, DEU, DNK, ECS, EMU, ESP, EST, EUU, FIN, FRA, GBR...
+
+  COMPLETED (n=99): ABW, ALB, ARE, ARM, ASM, ATG, AZE, BGD, BHR, BHS, BLZ, BRA, BRB, BRN, BTN, CHL, CHN, COL, CPV, CRI, CSS, CUB, CUW, CYM, DMA...
+
+  EARLY-TRANSITION (n=46): AFE, AFG, AFW, AGO, BDI, BEN, BFA, CAF, CIV, CMR, COD, COG, COM, ETH, FCS, GIN, GMB, GNB, GNQ, HPC, IDA, IDB, LBR, LDC, MDG...
+
+  LATE-TRANSITION (n=53): ARB, BOL, BWA, DJI, DZA, EGY, ERI, FSM, GAB, GHA, GTM, GUM, GUY, HND, HTI, IDX, IRQ, JOR, KEN, KGZ, KHM, KIR, LAO, LBY, LSO...
+
+  OTHER (n=2): ISR, KAZ
+
+=== PER-STRATUM GRANGER (population-weighted mean series) ===
+stratum               n    fwd-best-lag   fwd-best-p    rev-best-lag   rev-best-p
+  ALWAYS-LOW           63  lag  1 F=0.74  p=0.3919      lag  4 F=1.57  p=0.1979 
+  COMPLETED            63  lag  4 F=1.52  p=0.2099      lag  1 F=1.51  p=0.2235 
+  EARLY-TRANSITION     53  lag  2 F=0.69  p=0.5073      lag  1 F=15.06  p=0.0003 ***
+  LATE-TRANSITION      63  lag  4 F=0.88  p=0.4855      lag  2 F=3.87  p=0.0266 *
+
+=== FULL LAG TABLE (fwd TFR -> A) ===
+stratum            lag 1    lag 2    lag 3    lag 4    lag 5    lag 6    
+  ALWAYS-LOW         0.392  0.530  0.820  0.404  0.761  0.558 
+  COMPLETED          0.808  0.808  0.522  0.210  0.321  0.457 
+  EARLY-TRANSITION   0.852  0.507  0.698  0.576  0.567  0.625 
+  LATE-TRANSITION    0.808  0.687  0.752  0.485  0.741  0.726 
+
+=== FULL LAG TABLE (rev A -> TFR) ===
+stratum            lag 1    lag 2    lag 3    lag 4    lag 5    lag 6    
+  ALWAYS-LOW         0.672  0.599  0.636  0.198  0.199  0.613 
+  COMPLETED          0.224  0.379  0.565  0.702  0.850  0.875 
+  EARLY-TRANSITION   0.000* 0.001* 0.001* 0.001* 0.005* 0.008*
+  LATE-TRANSITION    0.116  0.027* 0.073  0.168  0.210  0.057 
+
+=== STRATUM TFR AND A TRENDS (decadal change) ===
+  ALWAYS-LOW          TFR: 2.77 -> 1.68    A: 0.316 -> 0.354
+  COMPLETED           TFR: 5.62 -> 2.31    A: 0.390 -> 0.493
+  EARLY-TRANSITION    TFR: 6.57 -> 4.83    A: 0.633 -> 0.494
+  LATE-TRANSITION     TFR: 6.85 -> 3.65    A: 0.690 -> 0.493
+
+[done]
+=== END run_wave9_stratified_granger.py rc=0 elapsed=1s ===
+=== START run_wave10_panel_fe.py 09:48:28 ===
+========================================================================
+Wave 10 — Two-way FE panel (level, lags 1..6)
+========================================================================
+
+  Spec: A_t ~ TFR_{t-k}, k=1..6  (forward: TFR -> A)
+    n_obs=9607  n_clusters=210  R^2_within=0.0521
+    Joint Wald F = 7.652  p = 1.929e-07
+    lag 1: beta = +0.05023  p = 0.0005 ***
+    lag 2: beta = -0.01344  p = 0.4309 
+    lag 3: beta = -0.00069  p = 0.9727 
+    lag 4: beta = -0.00389  p = 0.7268 
+    lag 5: beta = -0.00697  p = 0.4609 
+    lag 6: beta = +0.00836  p = 0.5188 
+
+  Spec: TFR_t ~ A_{t-k}, k=1..6  (reverse: A -> TFR)
+    n_obs=8365  n_clusters=210  R^2_within=0.1034
+    Joint Wald F = 12.583  p = 4.204e-12
+    lag 1: beta = +0.22162  p = 0.0745 .
+    lag 2: beta = +0.18134  p = 0.0906 .
+    lag 3: beta = +0.24606  p = 0.0004 ***
+    lag 4: beta = +0.38386  p = 0.0000 ***
+    lag 5: beta = +0.59883  p = 0.0000 ***
+    lag 6: beta = +0.74612  p = 0.0000 ***
+
+========================================================================
+Wave 10b — First-difference panel (lags 1..6)
+========================================================================
+
+  Spec: dA_t ~ dTFR_{t-k}, k=1..6  (forward FD)
+    n_obs=9315  n_clusters=210  R^2_within=0.0003
+    Joint Wald F = 1.709  p = 0.1202
+    lag 1: beta = -0.01202  p = 0.0688 .
+    lag 2: beta = +0.01632  p = 0.1731 
+    lag 3: beta = -0.00610  p = 0.7193 
+    lag 4: beta = +0.00350  p = 0.6992 
+    lag 5: beta = +0.00284  p = 0.6836 
+    lag 6: beta = +0.00421  p = 0.4852 
+
+  Spec: dTFR_t ~ dA_{t-k}, k=1..6  (reverse FD)
+    n_obs=8144  n_clusters=210  R^2_within=0.0004
+    Joint Wald F = 1.631  p = 0.1401
+    lag 1: beta = -0.01137  p = 0.3690 
+    lag 2: beta = -0.01306  p = 0.5473 
+    lag 3: beta = +0.01307  p = 0.5824 
+    lag 4: beta = +0.01723  p = 0.4217 
+    lag 5: beta = +0.01290  p = 0.4856 
+    lag 6: beta = +0.01227  p = 0.3255 
+
+========================================================================
+Wave 10c — Two-way FE within demographic strata (Wave 9 groups)
+========================================================================
+
+--- Stratum: EARLY-TRANSITION  (countries=46) ---
+  A_t ~ TFR_{t-k}, k=1..6  (forward: TFR -> A)      F=  0.64  p=0.6991   n=1559
+      sum(beta_1..6) = +0.00064
+  TFR_t ~ A_{t-k}, k=1..6  (reverse: A -> TFR)      F=  1.67  p=0.1581   n=1342
+      sum(beta_1..6) = +0.76146
+
+--- Stratum: LATE-TRANSITION  (countries=53) ---
+  A_t ~ TFR_{t-k}, k=1..6  (forward: TFR -> A)      F=  2.37  p=0.04558 *  n=1972
+      sum(beta_1..6) = +0.03079
+  TFR_t ~ A_{t-k}, k=1..6  (reverse: A -> TFR)      F=  3.05  p=0.01413 *  n=1708
+      sum(beta_1..6) = +1.90495
+
+--- Stratum: COMPLETED  (countries=99) ---
+  A_t ~ TFR_{t-k}, k=1..6  (forward: TFR -> A)      F=  2.50  p=0.02942 *  n=3496
+      sum(beta_1..6) = +0.02548
+  TFR_t ~ A_{t-k}, k=1..6  (reverse: A -> TFR)      F=  1.81  p=0.1075   n=3030
+      sum(beta_1..6) = +0.71461
+
+--- Stratum: ALWAYS-LOW  (countries=60) ---
+  A_t ~ TFR_{t-k}, k=1..6  (forward: TFR -> A)      F=  0.98  p=0.45   n=2463
+      sum(beta_1..6) = -0.02953
+  TFR_t ~ A_{t-k}, k=1..6  (reverse: A -> TFR)      F=  2.96  p=0.01504 *  n=2174
+      sum(beta_1..6) = -0.79121
+
+[done]
+=== END run_wave10_panel_fe.py rc=0 elapsed=2s ===
+=== START run_wave11_migration_interaction.py 09:48:30 ===
+Openness distribution (% migrant stock, country-means):
+  min=0.00  Q1=1.59  median=4.14  Q3=10.80  max=77.74  n=260
+
+  Top-10 most open (highest migrant share):
+iso3
+SXM    77.737500
+ARE    71.031250
+AND    69.212500
+MCO    67.181250
+KWT    62.415625
+QAT    60.901562
+MAC    57.889063
+MNP    57.765625
+VGB    55.332813
+VIR    52.551562
+
+  Bottom-10 most closed (lowest migrant share):
+iso3
+MAF    0.000000
+CHN    0.045313
+IDN    0.084375
+VNM    0.106250
+MDG    0.162500
+PHL    0.185938
+PRK    0.200000
+CUB    0.210938
+MAR    0.214063
+EAP    0.217020
+
+Tercile cutoffs: 2.41 / 7.67
+openness_tag
+CLOSED    87
+MID       86
+OPEN      87
+NaN        1
+Name: iso3, dtype: int64
+
+========================================================================
+Wave 11 — FD panel by openness tercile (dA on lagged dTFR)
+========================================================================
+
+  CLOSED (median openness 0.92%)  n=2954  countries=67
+    joint Wald F=0.397  p=0.8787 
+    sum(beta_1..6) = +0.00696
+      lag 1: beta=-0.00645  p=0.6752 
+      lag 2: beta=+0.02583  p=0.4218 
+      lag 3: beta=-0.03586  p=0.3838 
+      lag 4: beta=+0.01420  p=0.4771 
+      lag 5: beta=+0.01202  p=0.3607 
+      lag 6: beta=-0.00279  p=0.8309 
+
+  MID (median openness 4.14%)  n=2992  countries=67
+    joint Wald F=1.328  p=0.2572 
+    sum(beta_1..6) = +0.00459
+      lag 1: beta=-0.01365  p=0.4205 
+      lag 2: beta=-0.01470  p=0.4345 
+      lag 3: beta=+0.03982  p=0.0749 .
+      lag 4: beta=+0.00479  p=0.8045 
+      lag 5: beta=-0.02144  p=0.1518 
+      lag 6: beta=+0.00978  p=0.4904 
+
+  OPEN (median openness 14.67%)  n=3355  countries=75
+    joint Wald F=2.201  p=0.0522 .
+    sum(beta_1..6) = +0.01183
+      lag 1: beta=-0.00838  p=0.1841 
+      lag 2: beta=+0.02121  p=0.0280 *
+      lag 3: beta=-0.00676  p=0.4516 
+      lag 4: beta=-0.00989  p=0.1091 
+      lag 5: beta=+0.01038  p=0.2982 
+      lag 6: beta=+0.00527  p=0.4835 
+
+========================================================================
+Wave 11b — Interaction model (full panel, openness-interacted lags)
+========================================================================
+  n_obs=9301  countries=209
+
+  Joint Wald on main TFR lags (beta_1..6):  F=1.737  p=0.1139
+  Joint Wald on interaction TFR*Openness (gamma_1..6):  F=1.605  p=0.1471
+
+  Per-lag betas (main) and gammas (interaction):
+    lag 1: beta=-0.01316 (0.0682).    gamma=+0.000215 (0.5073)
+    lag 2: beta=+0.01714 (0.2041)     gamma=-0.000166 (0.7387)
+    lag 3: beta=-0.00659 (0.7326)     gamma=-0.000057 (0.9337)
+    lag 4: beta=+0.00536 (0.5824)     gamma=-0.000667 (0.0723).
+    lag 5: beta=+0.00047 (0.9457)     gamma=+0.000596 (0.3008)
+    lag 6: beta=+0.00574 (0.3464)     gamma=-0.000130 (0.6802)
+
+  Implied total slope sum(beta+gamma*op_c):
+    Closed (op_c=-8.76): +0.01080
+    Open   (op_c=+0.45): +0.00887
+
+[done]
+=== END run_wave11_migration_interaction.py rc=0 elapsed=1s ===
+=== START run_wave12_forward_look.py 09:48:31 ===
+Forward-look candidates with coverage >= 50%: 202
+Training: 29 pos + 60 neg = 89
+Features: 38
+After missingness filter: 35
+LOCO-style training AUC (C=0.05): 0.9966
+
+=== TOP 20 CANDIDATES (highest p_collapse) ===
+ rk iso3       p          95% CI    cov       A      γ      H      κ   drive
+  1  BHR  1.000  [1.00,1.00]  0.52   0.711  0.483  0.936  0.749  -0.304
+  2  CAF  1.000  [1.00,1.00]  0.75   0.577  0.759  0.363  0.232  +0.203
+  3  IND  1.000  [1.00,1.00]  0.80   0.626  0.556  0.770  0.218  -0.031
+  4  GAB  1.000  [1.00,1.00]  0.70   0.433  0.679  0.762  0.412  -0.032
+  5  LBN  1.000  [1.00,1.00]  0.70   0.648  0.748  0.886  0.411  -0.050
+  6  PAN  1.000  [1.00,1.00]  0.63   0.699  0.609  0.895  0.411  -0.111
+  7  FSM  1.000  [1.00,1.00]  0.53   0.504  0.417  0.780  0.457  -0.219
+  8  CMR  0.999  [1.00,1.00]  0.78   0.525  0.722  0.645  0.193  +0.062
+  9  MOZ  0.999  [1.00,1.00]  0.98   0.709  0.670  0.628  0.559  -0.007
+ 10  ZMB  0.999  [1.00,1.00]  0.88   0.686  0.610  0.699  0.382  -0.013
+ 11  HND  0.999  [1.00,1.00]  0.78   0.699  0.711  0.849  0.502  -0.080
+ 12  GIN  0.996  [0.99,1.00]  0.73   0.324  0.691  0.544  0.499  +0.158
+ 13  AGO  0.996  [0.99,1.00]  0.88   0.742  0.649  0.703  0.285  +0.004
+ 14  PER  0.996  [0.99,1.00]  0.90   0.792  0.612  0.883  0.255  -0.051
+ 15  BDI  0.995  [0.99,1.00]  0.68   0.502  0.773  0.635    nan    +nan
+ 16  TJK  0.994  [0.99,1.00]  0.83   0.484  0.728  0.796  0.315  -0.028
+ 17  GTM  0.992  [0.99,1.00]  0.92   0.699  0.725  0.803  0.239  -0.011
+ 18  CIV  0.991  [0.98,0.99]  0.75   0.446  0.588  0.624  0.233  +0.030
+ 19  BWA  0.988  [0.98,0.99]  0.95   0.753  0.360  0.718  0.404  -0.124
+ 20  SOM  0.988  [0.98,0.99]  0.77   0.529  0.820  0.457  0.419  -0.055
+
+=== BOTTOM 20 CANDIDATES (lowest p_collapse) ===
+183  EAP  0.173  [0.15,0.19]  0.57     nan    nan  0.885  0.219    +nan
+184  LTE  0.168  [0.15,0.18]  0.50     nan    nan  0.913  0.271    +nan
+185  SMR  0.142  [0.09,0.21]  0.75   0.376  0.265  0.989  1.000  -0.732
+186  JPN  0.135  [0.12,0.14]  0.58   0.410  0.216  0.987  0.195  -0.133
+187  FRA  0.119  [0.10,0.13]  0.75   0.367  0.231  0.968  0.336  -0.244
+188  AUS  0.111  [0.10,0.12]  0.77   0.379  0.156  0.973  0.225  -0.173
+189  ISL  0.104  [0.09,0.12]  0.83   0.238  0.146  0.976  0.409  -0.338
+190  AUT  0.097  [0.08,0.11]  0.75   0.278  0.210  0.965  0.558  -0.423
+191  NZL  0.087  [0.07,0.11]  0.75   0.394  0.079  0.961  0.251  -0.210
+192  FIN  0.082  [0.07,0.09]  0.75   0.312  0.059  0.975  0.413  -0.377
+193  SGP  0.079  [0.05,0.11]  0.72   0.460  0.089  0.980  1.000  -0.905
+194  NLD  0.054  [0.05,0.06]  0.75   0.242  0.106  0.963  0.825  -0.720
+195  GBR  0.051  [0.04,0.06]  0.83   0.390  0.170  0.958  0.317  -0.242
+196  SWE  0.050  [0.04,0.06]  0.75   0.294  0.086  0.978  0.483  -0.429
+197  JAM  0.048  [0.02,0.07]  0.68   0.699  0.518  0.833    nan    +nan
+198  NAC  0.046  [0.04,0.05]  0.50     nan    nan  0.932  0.145    +nan
+199  HKG  0.029  [0.02,0.03]  0.60   0.568  0.174  0.997  1.000  -0.848
+200  LUX  0.027  [0.02,0.03]  0.75   0.341  0.084  0.977  1.000  -0.905
+201  NOR  0.024  [0.01,0.04]  0.75   0.281  0.087  0.978  0.370  -0.327
+202  DNK  0.008  [0.00,0.01]  0.75   0.366  0.047  0.963  0.590  -0.541
+
+=== TRAINING-SET INTROSPECTION ===
+  Positives median p_in: 0.847
+  Negatives median p_in: 0.163
+
+=== DISTRIBUTION OF FORWARD SCORES ===
+  min=0.008  Q1=0.481  median=0.810  Q3=0.945  max=1.000  mean=0.694
+  Countries with p > 0.5: 150
+  Countries with p > 0.7: 128
+
+[done]
+=== END run_wave12_forward_look.py rc=0 elapsed=2s ===
+=== START run_wave12b_market_overlay.py 09:48:33 ===
+$AOAUSD=X: possibly delisted; no price data found  (1d 1995-01-01 -> 2024-12-31)
+
+1 Failed download:
+['AOAUSD=X']: possibly delisted; no price data found  (1d 1995-01-01 -> 2024-12-31)
+$GAF: possibly delisted; no price data found  (1d 1995-01-01 -> 2024-12-31)
+
+1 Failed download:
+['GAF']: possibly delisted; no price data found  (1d 1995-01-01 -> 2024-12-31)
+$TJSUSD=X: possibly delisted; no price data found  (1d 1995-01-01 -> 2024-12-31)
+
+1 Failed download:
+['TJSUSD=X']: possibly delisted; no price data found  (1d 1995-01-01 -> 2024-12-31)
+$^CASE30: possibly delisted; no price data found  (1d 1995-01-01 -> 2024-12-31)
+
+1 Failed download:
+['^CASE30']: possibly delisted; no price data found  (1d 1995-01-01 -> 2024-12-31)
+$^SPBLPGPT: possibly delisted; no price data found  (1d 1995-01-01 -> 2024-12-31)
+
+1 Failed download:
+['^SPBLPGPT']: possibly delisted; no price data found  (1d 1995-01-01 -> 2024-12-31)
+Fetching 58 tickers...
+  AOAUSD=X       FAIL
+  ARSUSD=X       5560 rows
+  AUDUSD=X       4848 rows
+  BHDUSD=X       5586 rows
+  BRLUSD=X       5054 rows
+  BWPUSD=X       5457 rows
+  CHFUSD=X       5538 rows
+  CL=F           6114 rows
+  DKKUSD=X       5488 rows
+  EEM            5466 rows
+  EGPUSD=X       5899 rows
+  EMB            4286 rows
+  EURUSD=X       5472 rows
+  GAF            FAIL
+  GBPUSD=X       5484 rows
+  GC=F           6105 rows
+  GTQUSD=X       5490 rows
+  HKDUSD=X       5930 rows
+  HNLUSD=X       5481 rows
+  IDRUSD=X       5926 rows
+  ILF            5833 rows
+  INRUSD=X       5469 rows
+  JPYUSD=X       7306 rows
+  LBPUSD=X       5460 rows
+  MXNUSD=X       5493 rows
+  MYRUSD=X       5492 rows
+  MZNUSD=X       3847 rows
+  NOKUSD=X       5931 rows
+  PENUSD=X       6147 rows
+  PKRUSD=X       5459 rows
+  SEKUSD=X       5931 rows
+  SGDUSD=X       5484 rows
+  THBUSD=X       5471 rows
+  TJSUSD=X       FAIL
+  TRYUSD=X       5201 rows
+  XU100.IS       6868 rows
+  ZARUSD=X       5486 rows
+  ZMWUSD=X       3124 rows
+  ^AXJO          7581 rows
+  ^BSESN         6773 rows
+  ^BVSP          7427 rows
+  ^CASE30        FAIL
+  ^FTSE          7576 rows
+  ^GDAXI         7603 rows
+  ^GSPC          7551 rows
+  ^HSI           7395 rows
+  ^J203.JO       3241 rows
+  ^JKSE          7309 rows
+  ^KLSE          7368 rows
+  ^KSE           5751 rows
+  ^MERV          6909 rows
+  ^MXX           7526 rows
+  ^N225          7360 rows
+  ^SET.BK        6846 rows
+  ^SPBLPGPT      FAIL
+  ^SSMI          7534 rows
+  ^STI           7508 rows
+  ^VIX           7551 rows
+
+Wave 3 training rows: 89 (positives 29)
+
+Forward candidates with structural+market coverage: 34
+Shared features: 66
+After miss filter: 49
+
+4-layer LOCO-style training AUC (C=0.05): 0.9368
+
+=== REFINED 4-LAYER FORWARD-LOOK (countries with market data) ===
+ rk4  rk_s iso3   p_4lay    p_str    delta           95%CI
+   1     9  MOZ  0.9963   0.9990   -0.0027  [0.99,1.00]
+   2     5  LBN  0.9793   1.0000   -0.0206  [0.96,0.99]
+   3    13  AGO  0.8923   0.9961   -0.1038  [0.82,0.93]
+   4    31  MEX  0.8129   0.9717   -0.1588  [0.74,0.86]
+   5    89  TUR  0.7952   0.8631   -0.0678  [0.70,0.84]
+   6    11  HND  0.7881   0.9989   -0.2108  [0.75,0.83]
+   7    19  BWA  0.7771   0.9882   -0.2111  [0.74,0.84]
+   8    51  ARG  0.7765   0.9452   -0.1687  [0.70,0.81]
+   9    59  PAK  0.7467   0.9263   -0.1796  [0.72,0.77]
+  10   194  NLD  0.6760   0.0541   +0.6219  [0.53,0.79]
+  11    17  GTM  0.6656   0.9919   -0.3263  [0.62,0.70]
+  12    10  ZMB  0.6543   0.9989   -0.3446  [0.62,0.69]
+  13    75  MYS  0.6332   0.9030   -0.2698  [0.49,0.71]
+  14    83  EGY  0.6041   0.8785   -0.2744  [0.57,0.63]
+  15     3  IND  0.5949   1.0000   -0.4051  [0.55,0.64]
+  16    97  IDN  0.5445   0.8388   -0.2943  [0.51,0.57]
+  17    16  TJK  0.5445   0.9944   -0.4499  [0.50,0.59]
+  18    14  PER  0.5343   0.9955   -0.4613  [0.49,0.57]
+  19     6  PAN  0.5194   1.0000   -0.4806  [0.47,0.55]
+  20    95  BRA  0.5186   0.8398   -0.3213  [0.46,0.57]
+  21   163  DEU  0.5089   0.3436   +0.1653  [0.46,0.56]
+  22     1  BHR  0.4817   1.0000   -0.5183  [0.42,0.54]
+  23   120  THA  0.4217   0.7410   -0.3193  [0.37,0.46]
+  24   175  CHE  0.3636   0.2614   +0.1022  [0.31,0.42]
+  25   153  ZAF  0.3552   0.4282   -0.0730  [0.32,0.38]
+  26   201  NOR  0.3074   0.0239   +0.2835  [0.22,0.41]
+  27   169  USA  0.3061   0.3110   -0.0049  [0.26,0.37]
+  28   188  AUS  0.2403   0.1113   +0.1290  [0.22,0.27]
+  29   186  JPN  0.2252   0.1346   +0.0905  [0.20,0.24]
+  30   196  SWE  0.2229   0.0496   +0.1733  [0.19,0.25]
+  31   195  GBR  0.1637   0.0508   +0.1129  [0.14,0.19]
+  32   199  HKG  0.1385   0.0295   +0.1091  [0.12,0.16]
+  33   202  DNK  0.1190   0.0075   +0.1115  [0.08,0.14]
+  34   193  SGP  0.0695   0.0785   -0.0090  [0.04,0.10]
+
+=== DISTRIBUTION COMPARISON (subset with market data) ===
+  4-layer:    min=0.070  median=0.539  max=0.996
+  Structural: min=0.008  median=0.871  max=1.000
+
+=== TOP MOVERS (largest delta) ===
+   NLD UP     4-lay=0.676  struct=0.054  delta=+0.622
+   BHR DOWN   4-lay=0.482  struct=1.000  delta=-0.518
+   PAN DOWN   4-lay=0.519  struct=1.000  delta=-0.481
+   PER DOWN   4-lay=0.534  struct=0.996  delta=-0.461
+   TJK DOWN   4-lay=0.544  struct=0.994  delta=-0.450
+   IND DOWN   4-lay=0.595  struct=1.000  delta=-0.405
+   ZMB DOWN   4-lay=0.654  struct=0.999  delta=-0.345
+   GTM DOWN   4-lay=0.666  struct=0.992  delta=-0.326
+   BRA DOWN   4-lay=0.519  struct=0.840  delta=-0.321
+   THA DOWN   4-lay=0.422  struct=0.741  delta=-0.319
+
+[done]
+=== END run_wave12b_market_overlay.py rc=0 elapsed=3s ===
+=== START run_paper_figures.py 09:48:36 ===
+wrote 5 figures under /home/krse/notebooks/p02/output/figures
+=== END run_paper_figures.py rc=0 elapsed=1s ===
+ALL DONE 09:48:37 — pass=26 fail=0

@@ -1,0 +1,13 @@
+collapse_type,n_pos,AUC
+authoritarian_drift,2,1.0
+hyperinflation,1,1.0
+regime_change,1,1.0
+separation,4,0.9875
+civil_war,1,0.9833333333333333
+regime_failure,1,0.9833333333333333
+arab_spring,4,0.9791666666666667
+revolution,2,0.9666666666666667
+foreign_intervention,2,0.9500000000000001
+coup,5,0.7933333333333334
+currency_crisis,4,0.6291666666666667
+debt_crisis,2,0.625

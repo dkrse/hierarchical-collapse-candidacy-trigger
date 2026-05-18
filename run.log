@@ -1,0 +1,75 @@
+=== START notebooks/01_data_ingest.ipynb 09:42:21 ===
+[NbConvertApp] Converting notebook notebooks/01_data_ingest.ipynb to notebook
+[NbConvertApp] Writing 10834 bytes to /tmp/exec_nb/01_data_ingest.ipynb
+=== END notebooks/01_data_ingest.ipynb rc=0 09:42:24 ===
+=== START notebooks/02_construct_state.ipynb 09:42:24 ===
+[NbConvertApp] Converting notebook notebooks/02_construct_state.ipynb to notebook
+[NbConvertApp] Writing 14598 bytes to /tmp/exec_nb/02_construct_state.ipynb
+=== END notebooks/02_construct_state.ipynb rc=0 09:42:29 ===
+=== START notebooks/03_model_simulation.ipynb 09:42:29 ===
+[NbConvertApp] Converting notebook notebooks/03_model_simulation.ipynb to notebook
+[NbConvertApp] Writing 167307 bytes to /tmp/exec_nb/03_model_simulation.ipynb
+=== END notebooks/03_model_simulation.ipynb rc=0 09:42:33 ===
+=== START notebooks/04_calibration_country.ipynb 09:42:33 ===
+[NbConvertApp] Converting notebook notebooks/04_calibration_country.ipynb to notebook
+/home/krse/notebooks/p02/.venv/lib/python3.13/site-packages/nbformat/__init__.py:96: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  validate(nb)
+[NbConvertApp] Writing 7941 bytes to /tmp/exec_nb/04_calibration_country.ipynb
+=== END notebooks/04_calibration_country.ipynb rc=0 09:42:36 ===
+=== START notebooks/04b_calibration_pooled.ipynb 09:42:36 ===
+[NbConvertApp] Converting notebook notebooks/04b_calibration_pooled.ipynb to notebook
+[NbConvertApp] Writing 215396 bytes to /tmp/exec_nb/04b_calibration_pooled.ipynb
+=== END notebooks/04b_calibration_pooled.ipynb rc=0 09:42:41 ===
+=== START notebooks/04c_A_equation_revision.ipynb 09:42:41 ===
+[NbConvertApp] Converting notebook notebooks/04c_A_equation_revision.ipynb to notebook
+/home/krse/notebooks/p02/.venv/lib/python3.13/site-packages/nbformat/__init__.py:96: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  validate(nb)
+[NbConvertApp] Writing 318594 bytes to /tmp/exec_nb/04c_A_equation_revision.ipynb
+=== END notebooks/04c_A_equation_revision.ipynb rc=0 09:42:46 ===
+=== START notebooks/04d_A_equation_5yr.ipynb 09:42:46 ===
+[NbConvertApp] Converting notebook notebooks/04d_A_equation_5yr.ipynb to notebook
+[NbConvertApp] Writing 289308 bytes to /tmp/exec_nb/04d_A_equation_5yr.ipynb
+=== END notebooks/04d_A_equation_5yr.ipynb rc=0 09:43:15 ===
+=== START notebooks/05_hypothesis_tests.ipynb 09:43:15 ===
+[NbConvertApp] Converting notebook notebooks/05_hypothesis_tests.ipynb to notebook
+[NbConvertApp] Writing 93295 bytes to /tmp/exec_nb/05_hypothesis_tests.ipynb
+=== END notebooks/05_hypothesis_tests.ipynb rc=0 09:43:18 ===
+=== START notebooks/06_bifurcation.ipynb 09:43:18 ===
+[NbConvertApp] Converting notebook notebooks/06_bifurcation.ipynb to notebook
+[NbConvertApp] Writing 84972 bytes to /tmp/exec_nb/06_bifurcation.ipynb
+=== END notebooks/06_bifurcation.ipynb rc=0 09:43:22 ===
+=== START notebooks/07_historical_collapses.ipynb 09:43:22 ===
+[NbConvertApp] Converting notebook notebooks/07_historical_collapses.ipynb to notebook
+[NbConvertApp] Writing 42117 bytes to /tmp/exec_nb/07_historical_collapses.ipynb
+=== END notebooks/07_historical_collapses.ipynb rc=0 09:43:25 ===
+=== START notebooks/08_wid_A_refit.ipynb 09:43:25 ===
+[NbConvertApp] Converting notebook notebooks/08_wid_A_refit.ipynb to notebook
+/home/krse/notebooks/p02/.venv/lib/python3.13/site-packages/nbformat/__init__.py:96: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  validate(nb)
+[NbConvertApp] Writing 281698 bytes to /tmp/exec_nb/08_wid_A_refit.ipynb
+=== END notebooks/08_wid_A_refit.ipynb rc=0 09:43:32 ===
+=== START notebooks/09_collapse_warning_signals.ipynb 09:43:32 ===
+[NbConvertApp] Converting notebook notebooks/09_collapse_warning_signals.ipynb to notebook
+[NbConvertApp] Writing 140079 bytes to /tmp/exec_nb/09_collapse_warning_signals.ipynb
+=== END notebooks/09_collapse_warning_signals.ipynb rc=0 09:43:35 ===
+=== START notebooks/10_warning_function_search.ipynb 09:43:35 ===
+[NbConvertApp] Converting notebook notebooks/10_warning_function_search.ipynb to notebook
+[NbConvertApp] Writing 144124 bytes to /tmp/exec_nb/10_warning_function_search.ipynb
+=== END notebooks/10_warning_function_search.ipynb rc=0 09:43:40 ===
+=== START notebooks/11_autocracy_control.ipynb 09:43:40 ===
+[NbConvertApp] Converting notebook notebooks/11_autocracy_control.ipynb to notebook
+[NbConvertApp] Writing 168216 bytes to /tmp/exec_nb/11_autocracy_control.ipynb
+=== END notebooks/11_autocracy_control.ipynb rc=0 09:43:44 ===
+=== START notebooks/12_trajectory_warning.ipynb 09:43:44 ===
+[NbConvertApp] Converting notebook notebooks/12_trajectory_warning.ipynb to notebook
+[NbConvertApp] Writing 196630 bytes to /tmp/exec_nb/12_trajectory_warning.ipynb
+=== END notebooks/12_trajectory_warning.ipynb rc=0 09:43:50 ===
+=== START notebooks/13_debt_ingest.ipynb 09:43:50 ===
+[NbConvertApp] Converting notebook notebooks/13_debt_ingest.ipynb to notebook
+[NbConvertApp] Writing 20969 bytes to /tmp/exec_nb/13_debt_ingest.ipynb
+=== END notebooks/13_debt_ingest.ipynb rc=0 09:44:08 ===
+=== START notebooks/14_trajectory_with_debt.ipynb 09:44:08 ===
+[NbConvertApp] Converting notebook notebooks/14_trajectory_with_debt.ipynb to notebook
+[NbConvertApp] Writing 163961 bytes to /tmp/exec_nb/14_trajectory_with_debt.ipynb
+=== END notebooks/14_trajectory_with_debt.ipynb rc=0 09:44:14 ===
+ALL DONE 09:44:14

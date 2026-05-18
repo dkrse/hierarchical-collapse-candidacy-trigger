@@ -1,5 +1,10 @@
 # hierarchy-dynamics
 
+**Author:** krse (Kristian Sestak, <kristian.sestak@gmail.com>,
+ORCID [0009-0002-1455-5915](https://orcid.org/0009-0002-1455-5915))
+**License:** MIT (see [`LICENSE`](LICENSE))
+**Repo:** <https://github.com/dkrse/hierarchical-collapse-candidacy-trigger>
+
 Empirical test of a hierarchical-collapse dynamical model.
 
 State vector: `s(t) = (A, ε, H, κ, γ)` on a panel of 260 countries
@@ -8,8 +13,6 @@ State vector: `s(t) = (A, ε, H, κ, γ)` on a panel of 260 countries
 the generative ODE (falsified at the country-year level) and the
 discriminative composite (nested-CV AUC 0.91, peak post-selection
 0.98 on 29 historical collapses).
-
-Public repo: <https://github.com/dkrse/hierarchical-collapse-candidacy-trigger>
 
 ## Layout
 
@@ -126,3 +129,19 @@ Run everything via `bash scripts/_run_all_scripts.sh` (auto-uses
 - **Per-script catalogue:** `scripts/README.md`
 - **Data provenance:** `data/README.md`, `data/DATA_SOURCES.md`, `data/MANIFEST.md`
 - **Current paper draft:** `hypothesis/v3/paper.tex` / `paper.pdf`
+
+## License
+
+The code and accompanying analysis materials in this repository are
+released under the **MIT License**; see [`LICENSE`](LICENSE) for the
+full text. The upstream datasets retain their own licenses:
+
+- World Bank Open Data — CC BY 4.0
+- Penn World Table 10.01 — CC BY 4.0
+- WID.world — CC BY 4.0
+- BIS Total Credit Statistics — BIS terms (research / non-commercial)
+- Quality of Government Basic Dataset — redistribution with
+  attribution; underlying indicators (V-Dem, Polity, etc.) retain
+  their respective licenses
+
+See `data/DATA_SOURCES.md` for full provenance and license details.
